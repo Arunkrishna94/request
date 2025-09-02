@@ -1,0 +1,35 @@
+@charset "utf-8";
+/* CSS Document */
+
+/* font definitions - Univia Pro from TypeKit and Roboto from Google */
+@import url("https://use.typekit.net/qqu8qhw.css");
+
+/* css imports */ 
+@import url("imports/css-variables.css");
+@import url("imports/base.css");
+@import url("imports/buttons.css");
+@import url("imports/nav-header.css");
+@import url("imports/nav-sidebar.css");
+@import url("imports/forms.css");
+@import url("imports/cards.css");
+
+/* IMPORTANT!!! - delete the imports below that your app DO NOT use so it doesn't load extra css or make extra server calls for these files */
+@import url("imports/loader.css");
+@import url("imports/pagination.css");   
+@import url("imports/task-panel.css");
+@import url("imports/background-gradients.css");
+@import url("imports/approval-chain.css");
+@import url("imports/mobile-approvals.css");
+@import url("imports/hero-feature.css");
+
+@import url("imports/tabs.css");
+@import url("imports/syncfusion.css");
+/*@import url("imports/react-overrides.css");*/
+@import url("imports/typography.css");
+@import url("imports/alert.css");
+@import url("imports/spinner.css");
+@import url("imports/extra.css");
+
+@import url("imports/grid-mobile.css");
+@import url("imports/form-styles.css");
+

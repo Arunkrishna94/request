@@ -1,0 +1,33 @@
+variables:
+  - name: serviceConnectionName
+    value: "Build-EDS-Dev"
+  - name: environment
+    value: "dev"   
+  - name: PROJECT_PATH
+    value: terraform
+  - name: tfComponent
+    value: cluster
+  - name: tfExecutionDir
+    value: 'web/TriageAndSpecailTracking/iac'
+  - name: terraformVersion
+    value: latest
+  - name: backendAzureRmResourceGroupLocation
+    value: eastus
+  - name: backendAzureRmResourceGroupName
+    value: rg-eds-shared-core-dev
+  - name: backendAzureRmStorageAccountName
+    value: stedsterraformdev
+  - name: backendAzureRmContainerName
+    value: triagetrack-web-dev
+  - name: backendAzureRmKey
+    value: 'terraform.tfstate'
+  - name: tfVarFileName
+    value: "tfvars/dev.tfvars"
+  - name: systemName
+    value: "triagetrack"
+  - name: appName
+    value: "web"
+  - name: Release.EnvironmentName
+    value: "Dev"
+  - name: deploymentApprovalEmail
+    value: "[CXT - Internal and External]\\Implementers"

@@ -1,0 +1,21 @@
+@using CommScope.AppHelper
+
+@if (AppUser != null)
+{
+    @if (AppUser.IsImpersonating)
+    {
+       
+        <span style="margin-right: 20px">
+            <a href="#" @onclick="EndImpersonation">End Impersonation</a>
+        </span>
+    }
+    else if (AppUser.IsAdminUser && !string.IsNullOrEmpty(appStatusMessage))
+    {
+      
+        <span style="margin-right: 20px">
+            
+            <a href="impersonate">Impersonate User</a>
+        </span>
+    }
+}
+

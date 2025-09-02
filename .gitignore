@@ -1,0 +1,12 @@
+﻿################################################################################
+# This .gitignore file was automatically created by Microsoft(R) Visual Studio.
+################################################################################
+
+/.vs/ProcurementRequest6/FileContentIndex
+/web/ProcurementRequest/bin/Debug/net8.0
+/.vs/ProcurementRequest6/v17
+/.vs
+/libraries/ProcurementRequest.Common/obj
+/web/.vs
+/web/ProcurementRequest/obj
+/web/ProcurementRequest/Properties

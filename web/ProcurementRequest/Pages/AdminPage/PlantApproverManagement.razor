@@ -1,0 +1,480 @@
+@page "/admin/plantapprovers"
+@using CommScope.AppHelper
+@using ProcurementRequest.Common
+@using ProcurementRequest.Common.Business
+@using Microsoft.AspNetCore.Authorization
+@using System.Text.Encodings.Web
+@using System.ComponentModel.DataAnnotations
+@using Microsoft.AspNetCore.WebUtilities
+@using Microsoft.EntityFrameworkCore
+@inject IJSRuntime JSRuntime
+@inject HtmlEncoder HtmlEncoder
+@attribute [Authorize]
+
+@if (isLoaded)
+{
+    @if (isWaiting)
+    {
+        <div id="cover"><div class="spinner-border" style="margin-top:15%" role="status"></div></div>
+    }
+
+    <div class="d-flex justify-content-between bg-light mb-3 bg-btm">
+        <div class="breadcrumbs">
+            <p>
+                <a href="/">
+                    <span aria-hidden="true"></span> Home
+                </a>
+                > Plant Approvers
+            </p>
+        </div>
+    </div>
+
+    <div class="container">
+        @if (!AppUser.IsAdminUser)
+        {
+            <div class="alert alert-danger" role="alert">
+                <span class="material-icons">error</span> You do not have permission to access this page.
+            </div>
+        }
+        else
+        {
+            <div class="row mb-3">
+                <div class="col-md-6">
+                    <div class="form-group">
+                        <label for="plantSelect">Plant:</label>
+                        <SfDropDownList TValue="int" TItem="Plant" @bind-Value="selectedPlantId"
+                                      Placeholder="Select plant" DataSource="@plants"
+                                      AllowFiltering="true" FilterBarPlaceholder="Search plants..."
+                                      ShowClearButton="true" PopupHeight="300px"
+                                     >
+                            <DropDownListEvents TValue="int" TItem="Plant" ValueChange="OnPlantChanged"></DropDownListEvents>
+                            <DropDownListFieldSettings Text="Display" Value="ID"></DropDownListFieldSettings>
+                        </SfDropDownList>
+                    </div>
+                </div>
+                <div class="col-md-6 text-right align-self-end">
+                    <SfButton OnClick="@(() => OpenApproverDialog(null))" CssClass="e-primary">
+                        <span class="material-icons" style="font-size: 16px; vertical-align: text-bottom;">add</span> Add Approver
+                    </SfButton>
+                </div>
+            </div>
+            
+            @if (!string.IsNullOrEmpty(nullPlantGroupControllerName))
+            {
+                <div class="row mb-3">
+                    <div class="col-12">
+                        <div class="">
+                            <strong>Group Controller:</strong>  @nullPlantGroupControllerName
+                        </div>
+                    </div>
+                </div>
+            }
+
+            <SfGrid DataSource="@approvers" AllowPaging="true" AllowSorting="true" AllowFiltering="true" AllowExcelExport="true" 
+                    TValue="PlantApprover" EnablePersistence="true"
+                    AllowTextWrap="true" AllowResizing="true" AutoFitColumns="true">
+                <GridPageSettings PageSize="20"></GridPageSettings>
+            
+                <GridTextWrapSettings WrapMode="WrapMode.Content"></GridTextWrapSettings>
+                <GridFilterSettings Type="Syncfusion.Blazor.Grids.FilterType.Excel"></GridFilterSettings>
+                <GridColumns>
+                    <GridColumn HeaderText="ID" Field="ID" IsPrimaryKey="true" TextAlign="TextAlign.Center" Visible=false/>
+                    <GridColumn HeaderText="Approver Name" Field="ApproverName" Width="200" />
+                    <GridColumn HeaderText="Approval Type" Field="ApprovalType.TypeName" Width="150" />
+                  
+                    <GridColumn HeaderText="Actions" Width="150" TextAlign="TextAlign.Center">
+                        <Template>
+                            @{
+                                var approver = (context as PlantApprover);
+                                <div class="action-buttons">
+                                    <SfButton OnClick="@(() => OpenDeleteDialog(approver))" CssClass="e-flat e-danger" IconCss="e-icons e-delete" IconPosition="IconPosition.Left" Content="Delete"></SfButton>
+                                </div>
+                            }
+                        </Template>
+                    </GridColumn>
+                </GridColumns>
+            </SfGrid>
+
+            <SfDialog @bind-Visible="@isApproverDialogVisible" Width="600px" IsModal="true" ShowCloseIcon="true" 
+                      Header="Add Plant Approver">
+                <DialogTemplates>
+                    <Content>
+                        <EditForm Model="@approverModel" OnValidSubmit="HandleValidSubmit">
+                            <DataAnnotationsValidator />
+                            <div class="form-group">
+                                <label for="approvalTypeSelect">Approval Type <span class="text-danger">*</span></label>
+                                <SfDropDownList TValue="int" TItem="ApprovalType" @bind-Value="approverModel.ApprovalTypeID"
+                                              Placeholder="Select approval type" DataSource="@approvalTypes"
+                                              AllowFiltering="true" FilterBarPlaceholder="Search approval types...">
+                                    <DropDownListFieldSettings Text="TypeName" Value="ID"></DropDownListFieldSettings>
+                                </SfDropDownList>
+                                <ValidationMessage For="@(() => approverModel.ApprovalTypeID)" />
+                            </div>
+                            <div class="form-group">
+                                <label for="plantSelect">Plant <span class="text-danger">*</span></label>
+                                <SfDropDownList TValue="int" TItem="Plant" @bind-Value="approverModel.PlantID"
+                                              Placeholder="Select plant" DataSource="@plants"
+                                              AllowFiltering="true" FilterBarPlaceholder="Search plants...">
+                                    <DropDownListFieldSettings Text="Display" Value="ID"></DropDownListFieldSettings>
+                                </SfDropDownList>
+                                <ValidationMessage For="@(() => approverModel.PlantID)" />
+                            </div>
+                            <div class="form-group">
+                                <label for="approverSelect">Approver <span class='text-danger'>*</span></label>
+                                <EmployeePicker SetFocus="true" Value="@approverModel.ApproverGUID" ValueChanged="SetApprover" ShowChange=true></EmployeePicker>
+                                @if (approverModel.ApproverGUID == null || approverModel.ApproverGUID == Guid.Empty)
+                                {
+                                    <div class="text-danger">Approver is required</div>
+                                }
+                                @if (!string.IsNullOrEmpty(approverError))
+                                {
+                                    <div class="text-danger">@approverError</div>
+                                }
+                            </div>
+                            <div class="text-right mt-4">
+                                <SfButton OnClick="CloseApproverDialog" CssClass="e-flat">Cancel</SfButton>
+                                <SfButton Type="ButtonType.Submit" CssClass="e-primary">Save</SfButton>
+                            </div>
+                        </EditForm>
+                    </Content>
+                </DialogTemplates>
+            </SfDialog>
+
+            <SfDialog @bind-Visible="@isDeleteDialogVisible" Width="400px" IsModal="true" ShowCloseIcon="true" Header="Confirm Deletion">
+                <DialogTemplates>
+                    <Content>
+                        <p>Are you sure you want to delete the approver "@deletingApprover?.ApproverName" ?</p>
+                        <div class="text-right mt-4">
+                            <SfButton OnClick="CloseDeleteDialog" CssClass="btn btn-secondary">Cancel</SfButton>
+                            <SfButton OnClick="DeleteApprover" CssClass="btn btn-danger">Delete</SfButton>
+                        </div>
+                    </Content>
+                </DialogTemplates>
+            </SfDialog>
+        }
+    </div>
+}
+else
+{
+    <div class="spinner-border" role="status"></div>
+}
+@* <style>
+    .e-excel-filter {
+        z-index: 1001 !important;
+    }
+
+    e-excelfilter e-popup e-control e-popup-open
+    {
+        z-index: 1001 !important;
+    }
+    .e-excel-menu {
+        z-index: 1001 !important;
+    }
+
+
+    .e-excel-filter .e-contextmenu-wrapper {
+        min-height: 200px;
+    }
+</style> *@
+
+@code {
+    [CascadingParameter]
+    private AppUser AppUser { get; set; }
+    [CascadingParameter]
+    private AppSettings AppSettings { get; set; }
+    [Inject]
+    private NavigationManager navigationManager { get; set; }
+
+    private List<PlantApprover> approvers = new List<PlantApprover>();
+    private List<Plant> plants = new List<Plant>();
+    private List<ApprovalType> approvalTypes = new List<ApprovalType>();
+    private int selectedPlantId;
+    private bool isLoaded = false;
+    private bool isWaiting = false;
+    private string pageName = "Approver Management";
+    private bool isApproverDialogVisible = false;
+    private bool isDeleteDialogVisible = false;
+    private PlantApprover deletingApprover;
+    private ApproverModel approverModel = new ApproverModel();
+    private string approverError = string.Empty;
+    private string nullPlantGroupControllerName = string.Empty;
+    private EmployeePicker employeePicker;
+
+    protected override async Task OnInitializedAsync()
+    {
+        try
+        {
+            // Security: Check if the user is an admin
+            if (AppUser == null || !AppUser.IsAdminUser)
+            {
+                // Still load the page to show the access denied message
+                isLoaded = true;
+                navigationManager.NavigateTo("/accessdenied");
+                return;
+            }
+
+            isWaiting = true;
+            await LoadPlantsAsync();
+            await LoadApprovalTypesAsync();
+         
+            isLoaded = true;
+        }
+        catch (Exception ex)
+        {
+            // Security: Log the exception but don't expose sensitive details to the user
+            Console.WriteLine($"Error initializing plant approver management: {ex.Message}");
+        }
+        finally
+        {
+            isWaiting = false;
+        }
+    }
+
+    private async Task LoadPlantsAsync()
+    {
+        try
+        {
+            // Load all plants for admin users
+            plants = await ProcurementRequest.Common.Business.RequestService.GetAllActivePlantsAsync();
+        }
+        catch (Exception ex)
+        {
+            // Security: Log the exception but don't expose sensitive details to the user
+            Console.WriteLine($"Error loading plants: {ex.Message}");
+            await JSRuntime.InvokeVoidAsync("alert", "An error occurred while loading plants. Please try again later.");
+        }
+    }
+
+    private async Task LoadApprovalTypesAsync()
+    {
+        try
+        {
+            // Load all approval types
+            approvalTypes = await PlantApproverService.GetAllApprovalTypesAsync();
+        }
+        catch (Exception ex)
+        {
+            // Security: Log the exception but don't expose sensitive details to the user
+            Console.WriteLine($"Error loading approval types: {ex.Message}");
+            await JSRuntime.InvokeVoidAsync("alert", "An error occurred while loading approval types. Please try again later.");
+        }
+    }
+
+    private async Task OnPlantChanged(@Syncfusion.Blazor.DropDowns.ChangeEventArgs<int, Plant> args)
+    {
+        int plantId = Convert.ToInt16(args.Value);
+        if (plantId <= 0)
+        {
+            approvers.Clear();
+            return;
+        }
+
+        try
+        {
+            isWaiting = true;
+            approvers = await PlantApproverService.GetApproversByPlantAsync(plantId);
+
+
+            bool hasGroupController = approvers.Any(a => a.ApprovalTypeID == Constants.ApprovalTypeTopLevel);
+            if (!hasGroupController)
+            {
+
+                nullPlantGroupControllerName = await PlantApproverService.FindNullPlantGroupControllerAsync();
+            }
+            else
+            {
+                nullPlantGroupControllerName = string.Empty;
+            }
+        }
+        catch (Exception ex)
+        {
+            // Security: Log the exception but don't expose sensitive details to the user
+            Console.WriteLine($"Error loading plant approvers: {ex.Message}");
+            await JSRuntime.InvokeVoidAsync("alert", "An error occurred while loading plant approvers. Please try again later.");
+        }
+        finally
+        {
+            isWaiting = false;
+        }
+    }
+
+    private void OpenApproverDialog(PlantApprover approver)
+    {
+        approverError = string.Empty;
+
+        // New approver
+        approverModel = new ApproverModel
+        {
+            PlantID = selectedPlantId
+        };
+
+        isApproverDialogVisible = true;
+    }
+
+    private void CloseApproverDialog()
+    {
+        isApproverDialogVisible = false;
+    }
+
+    private void OpenDeleteDialog(PlantApprover approver)
+    {
+        deletingApprover = approver;
+        isDeleteDialogVisible = true;
+    }
+
+    private void CloseDeleteDialog()
+    {
+        isDeleteDialogVisible = false;
+    }
+
+    private async Task DeleteApprover()
+    {
+        if (deletingApprover == null)
+        {
+            return;
+        }
+
+        try
+        {
+            isWaiting = true;
+            bool success = await PlantApproverService.DeletePlantApproverAsync(deletingApprover.ID);
+
+            if (success)
+            {
+                // Refresh the approvers list
+                approvers = await PlantApproverService.GetApproversByPlantAsync(selectedPlantId);
+                await JSRuntime.InvokeVoidAsync("alert", "Deleted successfully.");
+            }
+            else
+            {
+                await JSRuntime.InvokeVoidAsync("alert", "Failed to delete plant approver. Please try again.");
+            }
+        }
+        catch (Exception ex)
+        {
+            // Security: Log the exception but don't expose sensitive details to the user
+            Console.WriteLine($"Error deleting plant approver: {ex.Message}");
+            await JSRuntime.InvokeVoidAsync("alert", "An error occurred while deleting the plant approver. Please try again later.");
+        }
+        finally
+        {
+            isDeleteDialogVisible = false;
+            isWaiting = false;
+        }
+    }
+
+    
+    
+    private async Task HandleValidSubmit()
+    {
+        // Validation for required approver
+        if (approverModel.ApproverGUID == null)
+        {
+            await JSRuntime.InvokeVoidAsync("alert", "Approver is required.");
+            return;
+        }
+
+        try
+        {
+            isWaiting = true;
+            approverError = string.Empty;
+
+            // Check for duplicate approver
+            bool isDuplicate = await PlantApproverService.IsApproverDuplicateAsync(
+                approverModel.ApproverGUID, 
+                approverModel.PlantID, 
+                approverModel.ApprovalTypeID);
+
+            if (isDuplicate)
+            {
+                approverError = $"An approver with the same GUID already exists for this plant and approval type.";
+                isWaiting = false;
+                return;
+            }
+
+            if (approverModel.ApproverGUID == null || approverModel.ApproverGUID == Guid.Empty)
+            {
+                await JSRuntime.InvokeVoidAsync("alert", "Approver is required.");
+                isWaiting = false;
+                return;
+            }
+
+            Employee employee = EmployeeHelper.GetForEmployeeGuid((Guid)approverModel.ApproverGUID, AppSettings.CorporateDirectoryConnectionString);
+            if (employee == null)
+            {
+                await JSRuntime.InvokeVoidAsync("alert", "Invalid approver selected.");
+                isWaiting = false;
+                return;
+            }
+
+            // Create the plant approver
+            PlantApprover plantApprover = new PlantApprover
+            {
+                ApproverGUID = approverModel.ApproverGUID,
+                ApproverName = EmployeeHelper.GetFriendlyFullName(employee.FirstName, employee.LastName, employee.NickName),
+                ApprovalTypeID = approverModel.ApprovalTypeID,
+                PlantID = approverModel.PlantID
+            };
+
+            // Create new plant approver
+            var createdApprover = await PlantApproverService.CreatePlantApproverAsync(plantApprover);
+            bool success = createdApprover != null && createdApprover.ID > 0;
+            
+            if (success)
+            {
+                await JSRuntime.InvokeVoidAsync("alert", "Approver created successfully.");
+                
+                // Refresh the approvers list
+                approvers = await PlantApproverService.GetApproversByPlantAsync(selectedPlantId);
+                CloseApproverDialog();
+            }
+            else
+            {
+                await JSRuntime.InvokeVoidAsync("alert", "Failed to create approver. Please try again.");
+            }
+        }
+        catch (InvalidOperationException ex)
+        {
+            // Business logic exceptions
+            approverError = ex.Message;
+        }
+        catch (Exception ex)
+        {
+            // Security: Log the exception but don't expose sensitive details to the user
+            Console.WriteLine($"Error saving plant approver: {ex.Message}");
+            await JSRuntime.InvokeVoidAsync("alert", "An error occurred while saving the plant approver. Please try again later.");
+        }
+        finally
+        {
+            isWaiting = false;
+        }
+    }
+
+    private async Task SetApprover(Guid? employeeGuid)
+    {
+        if (employeeGuid.HasValue)
+        {
+            approverModel.ApproverGUID = employeeGuid.Value;
+            Employee employee = EmployeeHelper.GetForEmployeeGuid(employeeGuid.Value, AppSettings.CorporateDirectoryConnectionString);
+            approverModel.ApproverName = EmployeeHelper.GetFriendlyFullName(employee.FirstName, employee.LastName, employee.NickName);
+        }
+    }
+
+    // Model class for the approver form with validation attributes
+    public class ApproverModel
+    {
+        public int ID { get; set; }
+
+        public string ApproverName { get; set; }
+
+        public Guid? ApproverGUID { get; set; }
+
+        [Required(ErrorMessage = "Approval type is required")]
+        [Range(1, int.MaxValue, ErrorMessage = "Please select an approval type")]
+        public int ApprovalTypeID { get; set; }
+
+        [Required(ErrorMessage = "Plant is required")]
+        [Range(1, int.MaxValue, ErrorMessage = "Please select a plant")]
+        public int PlantID { get; set; }
+    }
+}

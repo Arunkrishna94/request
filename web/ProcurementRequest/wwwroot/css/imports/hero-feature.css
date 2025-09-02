@@ -1,0 +1,19 @@
+@charset "utf-8";
+/* CSS Document */
+
+/* FEATURE area is optional and for app home pages, directly under the header ------- */
+#feature {
+  /*background-color: #000;*/
+  padding-top: 2rem;
+  margin-bottom: 0px;
+  color: #fff;
+}
+#feature h3 {
+  font-weight: 400;
+  margin: 6px 0;
+}
+#feature p {
+  font-weight: 400;
+  font-size: 1.125rem;
+}
+/* /FEATURE */

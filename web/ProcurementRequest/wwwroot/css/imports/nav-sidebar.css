@@ -1,0 +1,289 @@
+/* CSS Document */
+
+.sidenav {
+    position: sticky;
+    top: 5rem;
+    display: block !important;
+    height: calc(100vh - 1rem);
+    padding-left: .25rem;
+    margin-left: -.25rem;
+    overflow-y: auto;
+    border: 1px solid #eee;
+    border-left-width: 4px;
+    /*border-right-width: 4px;*/
+    border-radius: 2px;
+    -webkit-box-shadow: 10px 0 5px -2px #888;
+    box-shadow: 2px 0 3px -2px #ccc;
+    width: 85%;
+    background: #F4F4F4 0% 0% no-repeat padding-box;
+    box-shadow: 5px 1px 50px #00000029;
+    opacity: 1;
+    padding-top: 15px;
+}
+.sidenav .nav-link {
+    text-align: left;
+    letter-spacing: 0px;
+    color: #000000 !important;
+    font-size:1.2rem;
+    font-weight:500;
+    padding: .5rem .5rem;
+}
+.sidenav .nav-link-second {
+    text-align: left;
+    letter-spacing: 0px;
+    color: #000000 !important;
+    font-size:21px;
+    font-weight:400;
+    padding: .5rem .5rem;
+}
+
+.sidenav .nav-link .nav-link-text {
+    font-size: 16px;
+    text-align: left;
+    letter-spacing: 0.8px;
+    font-weight: 400;
+    color: var(--dark);
+}
+.sidenav .navbar-nav{
+    -webkit-box-orient: horizontal; 
+    -webkit-box-direction: normal;
+    flex-direction: column;
+}
+
+.nav-link:hover {
+    transition: all 0.4s;
+}
+/*.nav-link-collapse:after {
+    float: right;
+    content: '\e5cf';
+    font-family: 'Material Icons';
+}
+.nav-link-show:after {
+    float: right;
+    content: '\e5ce';
+    font-family: 'Material Icons';
+}*/
+.nav-item ul.nav-second-level {
+    padding-left: 20px;
+    list-style-type: none;
+}
+.nav-item ul.nav-second-level > .nav-item {
+    padding-left: 0px;
+    border-left: 1px #cccccc solid;
+}
+
+.nav-item ul.nav-second-level > .nav-item a:hover {
+    border-left: 2px #0039c1 solid;
+    color: var(--secondary) !important;
+    background-color: #F4F4F4 !important;
+}
+.nav-item ul.nav-third-level {
+    padding-left: 30px;
+}
+.nav-item ul.nav-third-level li {
+    list-style-type:none;
+    border-left: 1px #cccccc solid;
+}
+.nav-item ul.nav-third-level > .nav-item {
+    padding-left: 20px;
+}
+.nav-item ul.nav-third-level > .nav-item a:hover {
+    background-color:var(--gray);
+    color:var(--primary);
+}
+.bd-toc {
+    position: -webkit-sticky;
+    position: sticky;
+    top: 4rem;
+    height: calc(100vh - 4rem);
+    overflow-y: auto;
+    order: 2;
+    padding-top: 1.5rem;
+    padding-bottom: 1.5rem;
+    font-size: .875rem;
+}
+.bd-toc {
+    -ms-flex-order: 2;
+    order: 2;
+    padding-top: 1.5rem;
+    padding-bottom: 1.5rem;
+    font-size: .875rem;
+}
+.section-nav {
+    padding-left: 0;
+    border-left: 1px solid #eee;
+    height: auto;
+    background: #F4F4F4 0% 0% no-repeat padding-box;
+    box-shadow: -3px 0px 6px #00000029;
+    opacity: 1;
+}
+.multilevel-menu {
+    -webkit-box-shadow: 0px 0px 10px 0px rgb(160 160 160);
+    -moz-box-shadow: 0px 0px 10px 0px rgb(160 160 160);
+    box-shadow: 0px 0px 10px 0px rgb(160 160 160);
+}
+.navblueborder {
+    border-bottom: 6px solid var(--primary);
+}
+.toc-entry {
+    display: block;
+}
+.quick-link {
+    background-color: #CCCCCC;
+    letter-spacing: 0px;
+    color: #000000;
+    padding: 10px;
+    font-size: 16px;
+    font-weight: 600;
+}
+.toc-h2 {
+    background-color: #f4f4f4;
+    padding: 10px 20px;
+    letter-spacing: 0.8px;
+}
+.toc-h2 a{
+    color: #000000;
+    outline:none;
+    display:block;
+    text-decoration:none;
+}
+.toc-h2:hover{
+    color:#000000;
+    background-color:#ffffff;
+}
+.btn-header-link:after {
+    content: "\e5cf";
+    font-family: 'Material Icons';
+    font-weight: 600;
+    float: right;
+    font-size: 24px;
+    line-height: 22px;
+    transition: all 0.3s;
+}
+.btn-header-link.collapsed:after{
+    content: "\e5cc";
+}
+
+.accordionSection {
+    display: flex;
+    flex-direction: column;
+    margin: 0 0 20px 0;
+    position: relative;
+    min-width: 0;
+    word-wrap: break-word;
+    background-color: #fff;
+    background-clip: border-box;
+    border: 1px solid #ccc;
+    color: #333;
+}
+
+.accordion-header {
+    /*padding: 24px 24px 0 24px;*/
+    margin-bottom: 0;
+    font-family: var(--ff-bdy) !important;
+    font-weight: 700;
+    background-color: rgba(0,0,0,.03);
+    border-bottom: 1px solid rgba(0,0,0,.125);
+
+}
+.accordion-header button:hover, .accordion-header button:focus{
+    background-color: var(--primary);
+    color: var(--white);
+}
+.accordion-header .btn{
+    font-family: var(--ff-bdy) !important;
+}
+.accordion-header button:after {
+    content: "\e5cf";
+    font-family: 'Material Icons';
+    font-weight: 400;
+    float: right;
+    font-size: 24px;
+    line-height: 22px;
+    transition: all 0.3s;
+}
+.accordion-header.collapsed button {
+    content: "\e5cc";
+}
+.accordion-body {
+    padding: 20px;
+}
+
+    @media (min-width: 992px) {
+        /*.navbar-expand-lg .sidenav {
+            flex-direction: column;
+        }*/
+
+    .content-wrapper {
+        margin-left: 230px;
+    }
+    
+}
+@media (max-width: 1200px) {
+    .sidenav .nav-link {
+        font-size: 16px;
+    }
+}
+    @media (min-width: 768px) {
+        .bd-sidebar {
+            position: -webkit-sticky;
+            position: sticky;
+            top: 0rem;
+            z-index: 1000;
+            height: calc(100vh - 4rem);
+            padding-left:0px;
+        }
+
+        .bd-links {
+            max-height: calc(100vh - 9rem);
+            /*overflow-y: auto;*/
+        }
+    }
+
+    @media (max-width: 992px) {
+        .sidenav {
+            width: 100% !important;
+            box-shadow: none !important;
+        }
+
+            .sidenav .nav-link {
+                padding: 15px 0px !important;
+            }
+
+            .sidenav .nav-link {
+                padding: 15px 0px !important;
+            }
+    }
+
+    @media (max-width: 440px) {
+        .sidenav .nav-link {
+            font-size: 16px;
+        }
+
+        .dropdown-item {
+            font-size: 14px;
+        }
+    }
+
+
+
+/****left nav****/
+
+#componentSearch {
+    width: 92%;
+    margin: 10px;
+    height:35px;
+}
+
+/*.active, .btn:hover {
+    background-color: #666;
+    color: white;
+}*/
+.nav-link.active {
+    color: red;
+}
+[aria-expanded="true"] ::after {
+    -webkit-transform: rotate(180deg);
+    -moz-transform: rotate(180deg);
+    transform: rotate(180deg);
+}

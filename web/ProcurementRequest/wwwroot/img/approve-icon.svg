@@ -1,0 +1,7 @@
+<svg id="Component_28_1" data-name="Component 28 – 1" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 69.563 92.75" preserveAspectRatio="xMidYMid meet">
+  <path id="Icon_awesome-clipboard-check" data-name="Icon awesome-clipboard-check" d="M60.867,11.594H46.375a11.594,11.594,0,0,0-23.187,0H8.7a8.7,8.7,0,0,0-8.7,8.7V84.055a8.7,8.7,0,0,0,8.7,8.7H60.867a8.7,8.7,0,0,0,8.7-8.7V20.289A8.7,8.7,0,0,0,60.867,11.594ZM34.781,7.246a4.348,4.348,0,1,1-4.348,4.348A4.337,4.337,0,0,1,34.781,7.246Z" fill="#333"/>
+  <g id="check_white_24dp" transform="translate(4 22)">
+    <path id="Path_478" data-name="Path 478" d="M0,0H61.323V61.323H0Z" fill="none"/>
+    <path id="Path_479" data-name="Path 479" d="M17.693,32.623,7.038,21.968l-3.628,3.6L17.693,39.854,48.355,9.193l-3.6-3.6Z" transform="translate(5.303 8.693)" fill="#fff"/>
+  </g>
+</svg>

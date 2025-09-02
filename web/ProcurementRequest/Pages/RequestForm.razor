@@ -1,0 +1,1171 @@
+@page "/request"
+@using Syncfusion.Blazor.Navigations
+@using ProcurementRequest.Common;
+@using Syncfusion.Blazor.Buttons
+@using Syncfusion.Blazor.Spinner
+@using Syncfusion.Blazor.SplitButtons
+@using Syncfusion.Blazor.Popups
+
+@using CommScope.AppHelper;
+@using Syncfusion.Blazor.MultiColumnComboBox;
+@using System.ComponentModel.DataAnnotations;
+@using AnimationEffect = Syncfusion.Blazor.AnimationEffect;
+@using ProcurementRequest.Common.Business;
+
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet" />
+<link href="css/approval-flow.css" rel="stylesheet" />
+
+@inject IJSRuntime JSRuntime
+
+
+@if (isLoaded)
+{
+    @if (IsProcessing) // Temporarily set to true to test spinner display
+    {
+        <div class="loading-overlay">
+            <div>
+
+                <div class="spinner-border" style="margin-top:15%; margin-left:0" role="status"></div>
+
+                <div class="loading-text" style="align-content:center">Processing...</div>
+            </div>
+        </div>
+    }
+
+    @if (isWaiting)
+    {
+        <div id="cover"><div class="spinner-border" style="margin-top:15%" role="status"></div></div>
+    }
+
+    <div class="d-flex justify-content-between bg-light mb-3 bg-btm">
+        <div class="breadcrumbs">
+            <p>
+                <a href="/">
+                    <span aria-hidden="true"></span> Home
+                </a>
+
+                @if (type == "pending")
+                {
+                    <a href="/myrequests?type=pending">
+                        <span aria-hidden="true"></span> >Pending Requisitions
+                    </a>
+                }
+                 else @if (type == "approval")
+                {
+                    <a href="/myrequests?type=pending">
+                        <span aria-hidden="true"></span> >Pending Requisitions
+                    </a>
+                }
+                else if (type == "my")
+                {
+                    <a href="/myrequests?type=my">
+                        <span aria-hidden="true"></span> >My Requisitions
+                    </a>
+                }
+                else if (type == "po_creation")
+                {
+                    <a href="/myrequests?type=po_creation">
+                        <span aria-hidden="true"></span> >Requisitions Awaiting PO Creation
+                    </a>
+                }
+                else if (type == "list")
+                {
+                    <a href="/requestlist">
+                        <span aria-hidden="true"></span> >Requisitions List
+                    </a>
+                }
+                >   @linkName
+            </p>
+        </div>
+        @if (Request.ID > 0 && isEditMode)
+        {
+            <div class="ml-3">
+                <SfProgressButton ID="btnAddItem" CssClass="btn btn-primary" IsPrimary="true" OnClick="AddItem" Duration="2000">
+                    <ProgressButtonSpinSettings Position="SpinPosition.Right"></ProgressButtonSpinSettings>
+                    <span class="material-icons mr-1" style="font-size: 16px; vertical-align: text-bottom;">add_circle</span> Add New Item
+                </SfProgressButton>
+            </div>
+        }
+    </div>
+
+    <div class="container">
+
+        <SfTab ShowCloseButton=false HeaderPlacement="HeaderPosition.Left" @bind-SelectedItem="@SelectedPage" LoadOn="ContentLoad.Init" >
+            <TabAnimationSettings>
+                <TabAnimationPrevious Effect=AnimationEffect.None></TabAnimationPrevious>
+                <TabAnimationNext Effect=AnimationEffect.None></TabAnimationNext>
+            </TabAnimationSettings>
+           
+
+                <TabEvents Selected="OnTabSelectedAsync"></TabEvents>
+            
+            <TabItems>
+
+
+                <TabItem>
+                    <HeaderTemplate>
+
+                        <span class="material-icons header-icon mr-2">request_quote</span>
+                        <span class="header-title" style="color:blue">Header</span>
+
+
+                    </HeaderTemplate>
+
+                    <ContentTemplate>
+
+                        <div class="tab-pane-custom">
+                            @if (isWaiting2)
+                            {
+                                <div class="spinner-border" role="status"></div>
+                            }
+                            else
+                            {
+                                <div id="request" role="tabpanel" aria-labelledby="request-tab">
+                                    @if (isSuccess)
+                                    {
+                                        <div class="alert alert-success alert-dismissible fade show" role="alert" style="margin-top: -10px">
+                                            <span class="material-icons">check_circle</span> <strong>SUCCESS:</strong>  @saveMessage
+                                        </div>
+                                    }
+
+                                    @if (isFailed)
+                                    {
+                                        <div class="alert alert-danger alert-dismissible fade show" role="alert" style="margin-top: -10px">
+                                            <span class="material-icons">block</span> <strong>ERROR:</strong> @failedMessage
+
+                                        </div>
+                                    }
+
+                                    @if (!string.IsNullOrEmpty(infoMessage) && Request.ID > 0 && isEditMode)
+                                    {
+                                        <div class="alert alert-warning alert-dismissible fade show" role="alert" style="margin-top: -10px">
+                                            <span class="material-icons">block</span> <strong>Warning:</strong> @infoMessage
+
+                                        </div>
+                                    }
+
+                                    @if (!string.IsNullOrEmpty(approvalMessage) && Request.ID > 0 && !isEditMode)
+                                    {
+                                        <div class="alert alert-warning alert-dismissible fade show" role="alert" style="margin-top: -10px">
+                                            <span class="material-icons">block</span> <strong>Warning:</strong> @approvalMessage
+
+                                        </div>
+                                    }
+
+
+                                    @if (Request.ID > 0)
+                                    {
+                                        <div class="row" style="height:35px;margin-top: -20px">
+                                            <div class="col-sm-12 form-group">
+                                                <span class="floatRight">
+                                                    @if (Request.StatusID == Constants.StatusOfDraft)
+                                                    {
+                                                        <span class="material-icons yellowBG" style="font-size: 24px; color: #FFD700;">
+                                                            edit_note
+                                                        </span>
+                                                    }
+                                                    @if (Request.StatusID == Constants.StatusOfAwaitingForResubmission)
+                                                    {
+                                                        <span class="material-icons yellowBG" style="font-size: 24px; color: #FFD700;">
+                                                            edit_document
+                                                        </span>
+                                                    }
+                                                    @if (Request.StatusID == Constants.StatusOfAwaitingBuyerReview || Request.StatusID == Constants.StatusOfAwaitingFinanceReview
+                                                   || (Request.StatusID <= Constants.StatusOfAwaitingTopLevelApproval && Request.StatusID >= Constants.StatusOfAwaitingCostCenterOwnerApproval))
+                                                    {
+                                                        <span class="material-icons yellowBG" style="font-size: 24px; color: #FFD700;">
+                                                            pending
+                                                        </span>
+                                                    }
+                                                    @if (Request.StatusID == Constants.StatusOfCancelled || Request.StatusID == Constants.StatusOfRejected)
+                                                    {
+                                                        <span class="material-icons redBG" style="font-size: 24px; color: #FF0000;">
+                                                            cancel
+                                                        </span>
+                                                    }
+                                                    @if (Request.StatusID == Constants.StatusOfAwaitingPOcreation)
+                                                    {
+                                                        <span class="material-icons greenBG" style="font-size: 24px; color: #008000;">
+                                                            add_task
+                                                        </span>
+                                                    }
+                                                    @if (Request.StatusID == Constants.StatusOfCompleted)
+                                                    {
+                                                        <span class="material-icons greenBG" style="font-size: 24px; color: #008000;">
+                                                            done_all
+                                                        </span>
+                                                    }
+                                                    <b>@ApprovalService.GetStatusName(Request.StatusID)</b>
+                                                </span>
+                                            </div>
+                                        </div>
+                                        <br />
+                                        <div class="row" style="height:35px;margin-top: -25px">
+                                            <div class="col-sm-12 form-group">
+                                                <span class="floatRight">
+
+                                                    <SfTooltip Content="@($"$ {(GetTotalValueUSD()?? 0).ToString("N2")}")" Position="Position.TopCenter">
+                                                        <label> Total Amount: @((totalAmount ?? 0).ToString("N2"))(@currencyCode) &nbsp;</label>
+                                                        <span class="material-icons greenBG" style="margin-top:-10px;">
+                                                            help
+                                                        </span>
+                                                    </SfTooltip>
+                                                </span>
+                                            </div>
+                                        </div>
+                                    }
+
+                                    @if (Request != null && Request.ID > 0)
+                                    {
+                                        @if (ShowApprovalActions)
+                                        {
+              
+                                            <h4>Approval Actions </h4>
+                                            <div class="row">
+                                                <div class="col-sm-8">
+                                                    <SfTextBox @bind-Value="ApprovalComment" Placeholder="Enter your approval/rejection comments here... Comments are required when reject a request" Multiline="true" Width="100%"></SfTextBox>
+                                                </div>
+                                                <div class="col-sm-4 d-flex align-items-center">
+
+                                                    <SfProgressButton ID="btnApprove" CssClass="btn btn-primary" IsPrimary="true" OnClick="ApproveRequest" Duration="5000">
+                                                        <ProgressButtonSpinSettings Position="SpinPosition.Right"></ProgressButtonSpinSettings>
+                                                        Approve
+                                                    </SfProgressButton>
+                                                    &nbsp; &nbsp;
+                                                    <SfProgressButton ID="btnReject" CssClass="btn btn-danger" IsPrimary="false" OnClick="RejectRequest" Duration="3000">
+                                                        <ProgressButtonSpinSettings Position="SpinPosition.Right"></ProgressButtonSpinSettings>
+                                                        Reject
+                                                    </SfProgressButton>
+                                                </div>
+                                            </div>
+                                            <hr />
+
+                                        }
+
+                                        @if ((Request.StatusID == Constants.StatusOfAwaitingPOcreation || Request.StatusID == Constants.StatusOfCompleted) && ((Request.Buyer != null && AppUser.EmployeeGuid == Request.Buyer.BuyerGUID) || AppUser.IsAdminUser))
+                                        {
+                                            <div class="row">
+                                                <div class="col-sm-2 d-flex align-items-center">
+                                                    <span for="PODate"><b>PO Number:</b></span>
+                                                </div>
+                                                <div class="col-sm-3 d-flex align-items-center">
+
+                                                    <SfMaskedTextBox Mask="0000000000" Placeholder="Enter PO Number here" @bind-Value="Request.PONumber" ></SfMaskedTextBox>
+                                                </div>
+                                                <div class="col-sm-4 d-flex align-items-center">
+
+                                                    @if (Request.StatusID == Constants.StatusOfAwaitingPOcreation)
+                                                    {
+                                                        <SfProgressButton ID="btnComplete" IsPrimary="true" OnClick="CompleteRequest" Duration="3000">
+                                                            <ProgressButtonSpinSettings Position="SpinPosition.Right"></ProgressButtonSpinSettings>
+                                                            PO Created
+                                                        </SfProgressButton>
+                                                    }
+                                                    else
+
+                                                    {
+                                                        <SfProgressButton ID="btnCorrectPO" IsPrimary="false" OnClick="UpdatePONumber" Duration="1000">
+                                                            <ProgressButtonSpinSettings Position="SpinPosition.Right"></ProgressButtonSpinSettings>
+                                                            Correct
+                                                        </SfProgressButton>
+                                                    }
+
+                                                </div>
+                                            </div>
+                                            <hr />
+                                        }
+
+                                        @if (Request.ID > 0 && isEditMode && string.IsNullOrEmpty(infoMessage))
+                                        {
+                                              <div class="row">
+                                                <div class="col-sm-2 form-group">
+                                                    <SfProgressButton ID="btnSubmit" CssClass="btn btn-primary" IsPrimary="true" OnClick="SubmitRequest" Duration="5000">
+                                                        <ProgressButtonSpinSettings Position="SpinPosition.Right"></ProgressButtonSpinSettings>
+                                                        Submit For Approval
+                                                    </SfProgressButton>
+                                                </div>
+                                            </div>
+                                            <hr />
+                                        }
+
+                                        @if (Request.StatusID == Constants.StatusOfRejected && Request.RequestorGUID == AppUser.EmployeeGuid)
+                                        {
+                                            <div class="row">
+                                                <div class="col-sm-12">
+                                                    <p class="alert alert-info">
+                                                        <span class="material-icons">info</span>
+                                                        This request was rejected. You can unlock it for resubmission to make changes and submit it again.
+                                                    </p>
+                                                </div>
+                                                <div class="col-sm-4 d-flex align-items-center">
+                                                    <SfProgressButton ID="btnUnlock" CssClass="btn btn-warning" IsPrimary="true" OnClick="UnlockForResubmission" Duration="3000">
+                                                        <ProgressButtonSpinSettings Position="SpinPosition.Right"></ProgressButtonSpinSettings>
+                                                        Unlock for Resubmission
+                                                    </SfProgressButton>
+                                                </div>
+                                            </div>
+                                            <hr />
+                                        }
+
+
+                                    }
+                                    <EditForm Model="@Request" @ref="theForm">
+                                        <DataAnnotationsValidator />
+                                        <div class="row">
+                                            @if (Request.ID > 0)
+                                            {
+                                                <div class="col-sm-6 form-group">
+                                                    <label class="control-label">Requisition Number: </label>
+
+                                                    <span class="field-value">@Request.RequisitionNumber</span>
+
+                                                </div>
+                                             
+                                            }
+
+                                            @if (isEditMode)
+                                            {
+                                                <div class="col-sm-6 form-group">
+                                                    <label class="control-label">Requisitioner <span style="color:crimson">*</span></label>
+                                                    <div class="input-group">
+                                                                                <EmployeePicker ValueChanged="SetRequisitioner" SetFocus="true" ShowChange=@isEditMode Value="@Request.RequisitionerGUID"></EmployeePicker> &nbsp;&nbsp<span class="field-value" style="margin-top: 5px">@Request.RequisitionerUserID</span>
+                                                    </div>
+                                                    <ValidationMessage For="@(() => Request.RequisitionerGUID)" />
+                                                </div>
+                                            }
+                                            else
+                                            {
+                                                <div class="col-sm-6 form-group">
+                                                    <label class="control-label">Requisitioner: </label>
+                                                    <span class="field-value">@Request.RequisitionerName</span>  &nbsp;&nbsp;(<span class="field-value">@Request.RequisitionerUserID</span>)
+                                                </div>
+                                            }
+
+
+                                        </div>
+                                        @if (Request.RequisitionerGUID != Guid.Empty)
+                                        {
+                                            <div class="row">
+                                               
+
+
+                                                @if (isEditMode)
+                                                {
+                                                       <div class="col-sm-6 form-group">
+                                                        <label class="control-label">Requisitioner Email <span style="color:crimson">*</span> </label><span class="char-limit">(Confirmation required)</span>
+                                                     <SfTextBox @bind-Value="@Request.RequisitionerEmail"></SfTextBox>
+
+                                                        <ValidationMessage For="@(() => Request.RequisitionerEmail)" />
+                                                </div>
+
+                                                    <div class="col-sm-6 form-group">
+                                                        <label class="control-label">Requisitioner Contact Number </label><span class="char-limit">(Confirmation required)</span>
+                                                        <SfTextBox @bind-Value="@Request.RequisitionerContact"></SfTextBox>
+                      
+                                                    </div>
+                                                }
+                                                else
+                                                {
+                                                       <div class="col-sm-6 form-group">
+                                                    <label class="control-label">Requisitioner Email : </label>
+                                                
+                                                   <span class="field-value">@Request.RequisitionerEmail</span> 
+
+                                                </div>
+
+                                                    <div class="col-sm-6 form-group">
+                                                        <label class="control-label">Requisitioner Contact Number: </label>
+
+                                                        <span class="field-value">@Request.RequisitionerContact</span>
+                                                    </div>
+                                                }
+
+                                            </div>
+                                        }
+
+                                        @if (Request.ID > 0 && Request.StatusID > Constants.StatusOfDraft)
+                                        {
+                                            <div class="row">
+
+                                                <div class="col-sm-6 form-group">
+                                                    <label class="control-label">Submitted By: </label>
+                                                    <span class="field-value">@Request.RequestorName</span>
+
+                                                </div>
+                                                <div class="col-sm-6 form-group">
+                                                    <label class="control-label">Last Submitted On: </label>
+                                                    <span class="field-value">@Request.SubmittedOn</span>
+                                                </div>
+                                            </div>
+                                        }
+                                        <hr />
+                                        <div class="row">
+                                            <div class="col-sm-6 form-group">
+                                                <label class="control-label">Plant<span style="color:crimson">*</span></label>
+                                                <SfDropDownList TValue="int?" TItem="Plant" DataSource="@plantList" @bind-Value="@Request.PlantID" AllowFiltering="true" Enabled="@enablePlant" Placeholder="Select Plant" CssClass="e-multi-column" PopupWidth="100%" FilterType="Syncfusion.Blazor.DropDowns.FilterType.Contains">
+
+                                                    <DropDownListFieldSettings Text="Display" Value="ID" />
+                                                    <DropDownListEvents TValue="int?" TItem="Plant" ValueChange="PlantValueChange"></DropDownListEvents>
+                                                </SfDropDownList>
+                                                <ValidationMessage For="@(() => Request.PlantID)" />
+                                            </div>
+                                            <div class="col-sm-6 form-group">
+                                                <label class="control-label">Buyer<span style="color:crimson">*</span></label>
+                                                <SfDropDownList TValue="int?" TItem="Buyer" DataSource="@buyerList" @bind-Value="@Request.BuyerID" AllowFiltering="true" Placeholder="Select Buyer" PopupWidth="100%" FilterType="Syncfusion.Blazor.DropDowns.FilterType.Contains" Enabled="@isEditMode">
+
+                                                    <DropDownListFieldSettings Text="Display" Value="ID" />
+                                                </SfDropDownList>
+                                                <ValidationMessage For="@(() => Request.BuyerID)" />
+                                            </div>
+
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-sm-6 form-group">
+                                                <label class="control-label">Vendor <span style="color:crimson">*</span></label>
+                                                <SfDropDownList TValue="int?" TItem="Vendor" DataSource="@vendorList" @bind-Value="@Request.VendorID" AllowFiltering="true" Placeholder="Select Vendor" PopupWidth="100%" FilterType="Syncfusion.Blazor.DropDowns.FilterType.Contains" Enabled="@isEditMode">
+
+                                                    <DropDownListFieldSettings Text="Display" Value="ID" />
+                                                </SfDropDownList>
+                                                <ValidationMessage For="@(() => Request.VendorID)" />
+                                            </div>
+                                            <div class="col-sm-6 form-group">
+                                                <label class="control-label">Currency<span style="color:crimson">*</span></label>
+                                                <SfDropDownList TValue="int?" TItem="Currency" DataSource="@currencyList" @bind-Value="@Request.CurrencyID" AllowFiltering="true" Placeholder="Select Currency" PopupWidth="100%" FilterType="Syncfusion.Blazor.DropDowns.FilterType.Contains" Enabled="@isEditMode">
+                                                    <DropDownListFieldSettings Text="SAPCode" Value="ID" />
+                                                </SfDropDownList>
+                                                <ValidationMessage For="@(() => Request.CurrencyID)" />
+                                            </div>
+
+                                        </div>
+                                        <div class="accordion" id="accordionExample">
+                                            @if (Request.ID > 0 || Request.PlantID > 0)
+                                            {
+                                                <div class="accordionSection">
+                                                    <div class="accordion-header" id="headingTwo">
+                                                        <button class="btn btn-block text-left" type="button" data-toggle="collapse" data-target="#collapseTwo" aria-expanded="true" aria-controls="collapseTwo">
+                                                            <span style="font-size:1rem"><b>Ship To Address</b></span>
+                                                        </button>
+                                                    </div>
+
+                                                    <div id="collapseTwo" class="collapse show" aria-labelledby="headingTwo" data-parent="#accordionExample">
+                                                        <div class="card-body">
+                                                            <div class="row col-sm-6 form-group">
+
+                                                                <SfRadioButton Label="Default Address" Name="status" Value=true @bind-Checked="@Request.IsDefaultAddress" TChecked="bool?" ValueChange="onValueChange" Disabled="!isEditMode"></SfRadioButton>
+                                                                &nbsp;&nbsp;
+                                                                <SfRadioButton Label="Manually entry" Name="status" Value=false TChecked="bool?" @bind-Checked="@Request.IsDefaultAddress" ValueChange="onValueChange" Disabled="!isEditMode"></SfRadioButton>
+                                                                &nbsp;&nbsp;
+                                                            </div>
+
+                                                            @if (Convert.ToBoolean(@Request.IsDefaultAddress))
+                                                            {
+                                                                <div class="row">
+                                                                    <div class="col-sm-6 form-group">
+                                                                        <label class="control-label">Company Name: </label>
+                                                                        <span class="field-value">@Request.ShipToCompany</span>
+                                                                    </div>
+
+                                                                    <div class="col-sm-6 form-group">
+                                                                        <label class="control-label">House And Street: </label>
+                                                                        <span class="field-value">@Request.ShipToStreet</span>
+                                                                    </div>
+                                                                </div>
+                                                                <div class="row">
+
+                                                                    <div class="col-sm-6 form-group">
+                                                                        <label class="control-label">City: </label>
+                                                                        <span class="field-value">@Request.ShipToCity</span>
+
+                                                                    </div>
+                                                                    <div class="col-sm-6 form-group">
+                                                                        <label class="control-label">Region:</label>
+
+                                                                        <span class="field-value">@Request.ShipToRegion</span>
+
+
+                                                                    </div>
+
+                                                                </div>
+
+                                                                <div class="row">
+                                                                    <div class="col-sm-6 form-group">
+                                                                        <label class="control-label">Postal Code: </label>
+
+
+                                                                        <span class="field-value">@Request.ShipToPostal</span>
+
+                                                                    </div>
+
+                                                                    <div class="col-sm-6 form-group">
+                                                                        <label class="control-label">Country:</label>
+                                                                        <span class="field-value">@shipToCountry</span>
+                                                                    </div>
+                                                                </div>
+                                                            }
+                                                            else
+                                                            {
+                                                                <div class="row">
+                                                                    <div class="col-sm-6 form-group">
+                                                                        <label class="control-label">Company Name <span style="color:crimson">*</span></label>
+                                                                        <div class="input-group">
+                                                                            <SfTextBox Id="txtName" @bind-Value="@Request.ShipToCompany" maxlength="100" Enabled="@isEditMode"></SfTextBox>
+                                                                            <ValidationMessage For="@(() => Request.ShipToCompany)" />
+                                                                        </div>
+
+                                                                    </div>
+
+                                                                    <div class="col-sm-6 form-group">
+                                                                        <label class="control-label">House And Street <span style="color:crimson">*</span></label>
+                                                                        <div class="input-group">
+                                                                            <SfTextBox @bind-Value="Request.ShipToStreet" maxlength="200" Enabled="@isEditMode"></SfTextBox>
+                                                                            <ValidationMessage For="@(() => Request.ShipToStreet)" />
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                                <div class="row">
+
+                                                                    <div class="col-sm-6 form-group">
+                                                                        <label class="control-label">Address Line 2 </label>
+                                                                        <div class="input-group">
+                                                                            <SfTextBox @bind-Value="Request.ShipToAddressLine2" maxlength="100" Enabled="@isEditMode"></SfTextBox>
+
+                                                                        </div>
+                                                                    </div>
+
+                                                                    <div class="col-sm-6 form-group">
+                                                                        <label class="control-label">City <span style="color:crimson">*</span></label>
+                                                                        <div class="input-group">
+                                                                            <SfTextBox Id="txtName" @bind-Value="@Request.ShipToCity" maxlength="50" Enabled="@isEditMode"></SfTextBox>
+                                                                            <ValidationMessage For="@(() => Request.ShipToCity)" />
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+
+                                                                <div class="row">
+                                                                    <div class="col-sm-6 form-group">
+                                                                        <label class="control-label">Region</label>
+                                                                        <div class="input-group">
+                                                                            <SfTextBox Id="txtName" @bind-Value="@Request.ShipToRegion" maxlength="30" Enabled="@isEditMode"></SfTextBox>
+
+                                                                        </div>
+
+                                                                    </div>
+                                                                    <div class="col-sm-6 form-group">
+                                                                        <label class="control-label">Postal Code </label>
+                                                                        <div class="input-group">
+                                                                            <SfTextBox Id="txtName" @bind-Value="@Request.ShipToPostal" maxlength="30" Enabled="@isEditMode"></SfTextBox>
+
+                                                                        </div>
+                                                                    </div>
+
+                                                                </div>
+                                                                <div class="row">
+                                                                    <div class="col-sm-6 form-group">
+                                                                        <label class="control-label">Country <span style="color:crimson">*</span></label>
+                                                                        <SfDropDownList TValue="string" TItem="Country" DataSource="@countryList" @bind-Value="@Request.ShipToCountry" AllowFiltering="true" Placeholder="Select from the list" PopupWidth="100%" FilterType="Syncfusion.Blazor.DropDowns.FilterType.Contains" Enabled="@isEditMode">
+                                                                            <DropDownListFieldSettings Text="Name" Value="Code" />
+                                                                        </SfDropDownList>
+                                                                        <ValidationMessage For="@(() => Request.ShipToCountry)" />
+                                                                    </div>
+                                                                </div>
+                                                            }
+
+
+
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="accordionSection">
+                                                    <div class="accordion-header" id="headingThree">
+                                                        <button class="btn btn-block text-left collapsed" type="button" data-toggle="collapse" data-target="#collapseThree" aria-expanded="false" aria-controls="collapseThree">
+                                                            <span style="font-size:1rem"><b>Bill To Address</b></span>
+
+                                                        </button>
+                                                    </div>
+                                                    <div id="collapseThree" class="collapse" aria-labelledby="headingThree" data-parent="#accordionExample">
+                                                        <div class="accordion-body">
+                                                            <div class="row">
+                                                                <div class="col-sm-6 form-group">
+                                                                    <label class="control-label">Company Name: </label>
+                                                                    <span class="field-value">@Request.BillToCompany</span>
+
+                                                                </div>
+
+                                                                <div class="col-sm-6 form-group">
+                                                                    <label class="control-label">House And Street :</label>
+
+                                                                    <span class="field-value">@Request.BillToStreet</span>
+                                                                </div>
+                                                            </div>
+                                                            <div class="row">
+
+                                                                <div class="col-sm-6 form-group">
+                                                                    <label class="control-label">City: </label>
+
+                                                                    <span class="field-value">@Request.BillToCity</span>
+
+                                                                </div>
+                                                                <div class="col-sm-6 form-group">
+                                                                    <label class="control-label">Region:</label>
+
+                                                                    <span class="field-value">@Request.BillToRegion</span>
+
+
+                                                                </div>
+                                                            </div>
+
+                                                            <div class="row">
+                                                                <div class="col-sm-6 form-group">
+                                                                    <label class="control-label">Postal Code: </label>
+
+                                                                    <span class="field-value">@Request.BillToPostal</span>
+
+
+                                                                </div>
+                                                                <div class="col-sm-6 form-group">
+                                                                    <label class="control-label">Country: </label>
+
+                                                                    <span class="field-value">@billToCountry</span>
+
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            }
+
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-sm-6 form-group">
+                                                <label class="control-label">Business Unit<span style="color:crimson">*</span></label>
+                                                <SfMultiSelect TValue="string[]" TItem="BusinessUnit" Mode="@VisualMode.Box" DataSource="@buList" @bind-Value="@Request.SelectedBUIds" Enabled="@isEditMode">
+                                                    <MultiSelectFieldSettings Text="Name" Value="ID"></MultiSelectFieldSettings>
+
+                                                </SfMultiSelect>
+                                                <ValidationMessage For="@(() => Request.SelectedBUIdsSerialized)" />
+                                            </div>
+                                            <div class="col-sm-6 form-group">
+                                                <label class="control-label">Note</label>
+                                                <SfTextBox @bind-Value="@Request.Notes" Width="100%" Multiline="true" Enabled="@isEditMode"></SfTextBox>
+                                            </div>
+
+                                        </div>
+                                        <div class="row">
+
+                                            @if (isEditMode)
+                                            {
+
+                                                <div class="col-sm-2 form-group">
+
+                                                    <SfProgressButton ID="btnSave" CssClass="btn btn-primary" IsPrimary="true" OnClick="SaveRequest" Duration="1000">
+                                                        <ProgressButtonSpinSettings Position="SpinPosition.Right"></ProgressButtonSpinSettings>
+                                                        Save
+                                                    </SfProgressButton>
+                                                </div>
+                                                @if (Request.ID > 0 && (Request.StatusID == Constants.StatusOfDraft || Request.StatusID == Constants.StatusOfAwaitingForResubmission))
+                                                {
+                                                    <div class="col-sm-1 form-group">
+                                                        <SfTooltip Content="You cannot revert a request once it has been cancelled">
+                                                            <SfProgressButton ID="btnCancel" IsPrimary="false" CssClass="btn btn-danger" OnClick="CancelRequest" Duration="1000">
+                                                                <ProgressButtonSpinSettings Position="SpinPosition.Right"></ProgressButtonSpinSettings>
+                                                                Cancel
+                                                            </SfProgressButton>
+                                                        </SfTooltip>
+                                                    </div>
+                                                }
+                                            }
+
+                                        </div>
+
+                                    </EditForm>
+
+                                    @if (Request.ID > 0)
+                                    {
+                                        <hr />
+                                        <h3 id="cards">Items</h3>
+
+                                        @if (isItemSuccess)
+                                        {
+                                            <div class="alert alert-success alert-dismissible fade show" role="alert">
+                                                <span class="material-icons">check_circle</span> <strong>SUCCESS:</strong>  @successItemMessage
+
+                                            </div>
+                                        }
+
+                                        @if (isItemFailed)
+                                        {
+                                            <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                                                <span class="material-icons">block</span> <strong>ERROR:</strong> @failedItemMessage
+
+                                            </div>
+                                        }
+
+                                        @if (Request.ID > 0 && isEditMode && Request.RequestItems.Any(item => item.ID == 0))
+                                        {
+                                            <div class="alert alert-warning alert-dismissible fade show" role="alert">
+                                                <span class="material-icons">info</span> <strong>NOTE:</strong> Please work on the tab "New Item" to add new item.
+                                            </div>
+                                        }
+                                        @if (Request.ID > 0 && isEditMode && !Request.RequestItems.Any(item => item.ID == 0))
+                                        {
+                                            <div class="row">
+                                                <div class="col-sm-12 form-group">
+                                                <SfProgressButton ID="btnAddItem" CssClass="btn btn-primary" IsPrimary="true" OnClick="AddItem" Duration="2000">
+                                                    <ProgressButtonSpinSettings Position="SpinPosition.Right"></ProgressButtonSpinSettings>
+                                                    <span class="material-icons mr-1" style="font-size: 16px; vertical-align: text-bottom;">add_circle</span> Add New Item
+                                                </SfProgressButton>
+                                                </div>
+                                            </div>
+                                        }
+                                        <div class="row">
+
+                                            <div class="col-sm-12 form-group">
+                                                @{
+                                                    var itemsForGrid = new List<ProcurementRequest.Common.RequestItem>();
+                                                    if (Request != null && Request.RequestItems != null)
+                                                    {
+                                                        itemsForGrid = Request.RequestItems.Where(r => r.ID > 0).ToList();
+                                                    }
+                                                }
+                                                <SfGrid @ref="theGridItem" DataSource="@itemsForGrid" AllowSelection="false" AllowTextWrap="true" EnablePersistence="true"  EnableInfiniteScrolling="true"
+                                                        AllowEditing="false">
+                                                    <GridSelectionSettings Type="Syncfusion.Blazor.Grids.SelectionType.Single"></GridSelectionSettings>
+                                                    <GridEvents TValue="RequestItem" CommandClicked="ItemOnCommandClicked">
+                                                    </GridEvents>
+                                                     <GridTextWrapSettings WrapMode="WrapMode.Content"></GridTextWrapSettings>
+                                                    <GridColumns>
+
+                                                        <GridColumn HeaderText="#" TextAlign="TextAlign.Left" Width="50">
+                                                            <Template>
+                                                                @{
+                                                                    var currentItem = (context as ProcurementRequest.Common.RequestItem);
+                                                                    var itemIndex = itemsForGrid.IndexOf(currentItem) + 1;
+                                                                }
+                                                                <span>@itemIndex</span>
+                                                            </Template>
+                                                        </GridColumn>
+
+                                                        @if (isEditMode)
+                                                        {
+                                                                            <GridColumn HeaderText="Action" TextAlign="TextAlign.Center" Width="70">
+                                                                                <GridCommandColumns>
+
+                                                                                    <GridCommandColumn Type="CommandButtonType.Delete" ButtonOption="@(new CommandButtonOptions() { IconCss=" e-icons e-delete-icon",CssClass="e-link grid-command-icon-button"})" Title="Delete"></GridCommandColumn>
+                                                                                </GridCommandColumns>
+                                                                            </GridColumn>
+                                                        }
+                                                        <GridColumn HeaderText="Item ID" Field="@nameof(RequestItem.ID)" IsPrimaryKey="true" AllowEditing="false" Visible="false" />
+                                                        <GridColumn HeaderText="Description" Field="@nameof(RequestItem.Description)" AllowEditing="false" Width="190" />
+                                                        
+                                                                    <GridColumn HeaderText="Total Value" Field="@nameof(RequestItem.TotalValue)" Format="N2" AllowEditing="false"  Width="160"  />
+                                                       
+                                                        <GridColumn HeaderText="Assignment Category" AllowEditing="false" Width="170" >
+                                                            <Template>
+                                                                @{
+                                                                    string accountTypeName = "";
+                                                                    var item = (context as RequestItem);
+                                                                    @if (item.ID > 0 && item.AccountType > 0 && item.AccountTypeNavigation != null)
+                                                                    {
+                                                                        accountTypeName = item.AccountTypeNavigation.Display;
+
+                                                                    }
+                                                                }
+                                                                @accountTypeName
+                                                            </Template>
+                                                        </GridColumn>
+                                                        <GridColumn HeaderText="Cost Centers" AllowEditing="false" Width="180">
+                                                            <Template>
+                                                                @{
+                                                                    var item = (context as RequestItem);
+                                                                    string costCenterCodes = "N/A";
+
+
+                                                                    if (item.ID > 0 && item.AccountType == Constants.AccountTypeCostCenter)
+                                                                    {
+                                                                        costCenterCodes = Task.Run(async () => await GetCostCenters(item.ID)).Result;
+                                                                    }
+                                                                  
+                                                                }
+                                                                @costCenterCodes
+                                                            </Template>
+                                                        </GridColumn>
+                                                          <GridColumn HeaderText="Price" Field="@nameof(RequestItem.Price)" AllowEditing="false"   Width="150"/>
+                                                          <GridColumn HeaderText="Quantity" Field="@nameof(RequestItem.Quantity)" AllowEditing="false"  Width="150" />
+                                                                       <GridColumn HeaderText="GL Account" Field="@nameof(RequestItem.GLAccount)" AllowEditing="false"   Width="170"/>
+
+                                                    </GridColumns>
+
+                                                </SfGrid>
+                                            </div>
+                                        </div>
+
+                                        <!-- Generic confirmation dialog -->
+                                        <SfDialog Width="520px" IsModal="true" AllowDragging="true" @bind-Visible="showCancelConfirmDialog" ShowCloseIcon="true">
+                                            <DialogTemplates>
+                                                <Header>
+                                                    <h5 class="modal-title">@dialogTitle</h5>
+                                                </Header>
+                                                <Content>
+                                                    <p>@dialogContent</p>
+                                                </Content>
+                                            </DialogTemplates>
+                                            <DialogButtons>
+                                                <DialogButton Content="Cancel" CssClass="e-link" OnClick="@(() => showCancelConfirmDialog = false)" />
+                                                <DialogButton IsPrimary="true" Content="Confirm" OnClick="@(() => HandleConfirmDialogAction(dialogConfirmAction))" />
+                                            </DialogButtons>
+
+                                            <DialogAnimationSettings Effect="@DialogEffect.Fade"></DialogAnimationSettings>
+                                        </SfDialog>
+
+                                        <hr />
+                                        <h4 class="mb-3 mt-3 ml-1">Attachments </h4>
+                                        <div class="row">
+
+                                            <div class="col-sm-6 form-group">
+
+                                                <div>
+                                                                <SfUploader AllowMultiple="false" ID="UploadFiles" AutoUpload="true" MaxFileSize="29360128" AllowedExtensions=".jpg,.png,.gif,.bmp,.pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.txt,.csv,.mp4,.mp3,.html,.htm,.zip,.rar,.7z,.msg,.rtf"  Enabled=@isEditMode>
+                                                        <UploaderAsyncSettings SaveUrl="fileupload/save" RemoveUrl="fileupload/remove"></UploaderAsyncSettings>
+                                                        <UploaderEvents FileSelected="@AttachmentSelected" Success="@AttachmentUploaded"></UploaderEvents>
+                                                    </SfUploader>
+                                                    <span class="file-upload-text">Maximum allowed file size is <strong>28MB</strong></span>
+                                                </div>
+
+                                            </div>
+                                        </div>
+                                        @if (isFileSuccess)
+                                        {
+                                            <div class="alert alert-success alert-dismissible fade show" role="alert">
+                                                <span class="material-icons">check_circle</span> <strong>SUCCESS:</strong>  @successFileMessage
+
+                                            </div>
+                                        }
+
+                                        @if (isFileFailed)
+                                        {
+                                            <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                                                <span class="material-icons">block</span> <strong>ERROR:</strong> @failedFileMessage
+
+                                            </div>
+                                        }
+                                        <div class="row">
+                                            <div class="col-sm-12 form-group">
+                                                <SfGrid @ref="theGridAttachment" DataSource="AttachmentList" AllowSelection="true" EnablePersistence="true"
+                                                        ShowColumnChooser="true" AllowTextWrap="true">
+
+                                                    <GridEvents TValue="RequestAttachment" CommandClicked="OnCommandClicked">
+                                                    </GridEvents>
+
+                                                    <GridSelectionSettings Type="Syncfusion.Blazor.Grids.SelectionType.Single"></GridSelectionSettings>
+                                                    <GridColumns>
+                                                        <GridColumn HeaderText="Document ID" Field="@nameof(RequestAttachment.ID)" Visible="false" IsPrimaryKey="true" />
+                                                        <GridColumn HeaderText="Document Name">
+                                                            <Template Context="filerecord">
+                                                                @{
+                                                                    var item = (filerecord as RequestAttachment);
+                                                                    <a href="/fileuploads/@item.FileName/request/@Request.ID" target="_blank">@item.FileName</a>
+                                                                }
+                                                            </Template>
+                                                        </GridColumn>
+                                                        <GridColumn HeaderText="Uploaded By" Field="@nameof(RequestAttachment.CreatedBy)">
+                                                            <Template Context="filerecord">
+                                                                @{
+                                                                    var item = (filerecord as RequestAttachment);
+                                                                    if (@item.CreatedBy != null)
+                                                                    {
+                                                                        @CommScope.AppHelper.EmployeeHelper.GetFriendlyFullName((Guid)@item.CreatedBy, AppSettings.CorporateDirectoryConnectionString)
+                                                                        ;
+                                                                    }
+
+                                                                }
+                                                            </Template>
+                                                        </GridColumn>
+                                                        <GridColumn HeaderText="Uploaded On" Field="@nameof(RequestAttachment.CreatedOn)" />
+                                                        @if (isEditMode)
+                                                        {
+                                                            <GridColumn HeaderText="Action" TextAlign="TextAlign.Center" Width="100">
+                                                                <GridCommandColumns>
+
+                                                                    <GridCommandColumn Type="CommandButtonType.Delete" ButtonOption="@(new CommandButtonOptions() { IconCss=" e-icons e-delete-icon",CssClass="e-link grid-command-icon-button"})" Title="Delete"></GridCommandColumn>
+                                                                </GridCommandColumns>
+                                                            </GridColumn>
+                                                        }
+
+                                                    </GridColumns>
+                                                </SfGrid>
+
+                                            </div>
+
+                                        </div>
+  
+                                    }
+
+
+
+                                </div>
+                            }
+                        </div>
+
+
+
+
+                    </ContentTemplate>
+
+                </TabItem>
+
+                @if (Request.ID > 0)
+                {
+                    <TabItem>
+                        <HeaderTemplate>
+                            <div class="header-tab-custom d-flex justify-content-start align-items-left">
+
+                                <span class="material-icons tab-icon  mr-2">work_history</span>
+                                <span class="tab-title">Audit Logs</span>
+                            </div>
+                        </HeaderTemplate>
+                        <ContentTemplate>
+                            <div class="tab-pane-custom">
+              
+                                @if (Request.RequestLogs != null && Request.RequestLogs.Any())
+                                {
+                                    @foreach (RequestLog log in Request.RequestLogs)
+                                    {
+                                        <div class="row">
+                                            <div class="col-sm-12 form-group">
+                                                @log.LogText
+                                            </div>
+                                        </div>
+                                    }
+                                }
+                                else
+                                {
+                                    <div class="alert alert-info">
+                                        No audit logs for this request.
+                                    </div>
+                                }
+
+                            </div>
+                        </ContentTemplate>
+                    </TabItem>
+
+                    @if (Request.StatusID != Constants.StatusOfDraft)
+                    {
+                        <TabItem>
+                            <HeaderTemplate>
+                                <div class="header-tab-custom d-flex justify-content-start align-items-left">
+                                    <span class="material-icons tab-icon mr-2">approval</span>
+                                    <span class="tab-title">Approval Chain</span>
+                                </div>
+                            </HeaderTemplate>
+                            <ContentTemplate>
+                                <div class="tab-pane-custom">
+       
+                                    @if (Request.Approvals != null && Request.Approvals.Where(r => r.IsSkipped != true).Any())
+                                    {
+                                        @if (Request.StatusID > Constants.StatusOfDraft &&
+                                       Request.StatusID != Constants.StatusOfCancelled &&
+                                       Request.StatusID != Constants.StatusOfRejected
+                                       )
+                                        {
+                                            <div class="approval-flow-chart">
+                                                <div class="approval-flow-title">
+                                                    <span class="material-icons" style="vertical-align: middle; margin-right: 5px;">account_tree</span>
+                                                    Approval Flow Process
+                                                </div>
+                                                <div class="approval-flow-container">
+                                                    @{
+
+                                                        var approvalTypesToShow = GetApprovalTypesToShow(Request);
+                                                    }
+
+                                                    @for (int i = 0; i < approvalTypesToShow.Count; i++)
+                                                    {
+                                                        var approvalType = approvalTypesToShow[i];
+                                                        string levelClass = "approval-level-pending";
+                                                        string icon = "pending";
+
+                                                        if (approvalType.Status == "current")
+                                                        {
+                                                            levelClass = "approval-level-current";
+                                                            icon = "hourglass_top";
+                                                        }
+                                                        else if (approvalType.Status == "completed")
+                                                        {
+                                                            levelClass = "approval-level-completed";
+                                                            icon = "check_circle";
+                                                        }
+                                                        else if (approvalType.Status == "future")
+                                                        {
+                                                            levelClass = "approval-level-future";
+                                                            icon = "schedule";
+                                                        }
+
+                                                        <div class="approval-level">
+                                                            <div class="approval-level-circle @levelClass">
+                                                                <span class="material-icons">@icon</span>
+                                                            </div>
+                                                            <div class="approval-level-text">@approvalType.TypeName</div>
+                                                            @if (i < approvalTypesToShow.Count - 1)
+                                                            {
+                                                                <div class="approval-level-arrow"></div>
+                                                            }
+                                                        </div>
+                                                    }
+                                                </div>
+                                            </div>
+                                        }
+
+                                        <div class="approval-chain-container">
+                                            @{
+                                                // Group approvals by ApprovalTypeID
+                                                var approvalGroups = Request.Approvals.Where(r => r.IsSkipped != true)
+                                                .OrderBy(a => a.ApproverTypeID)
+                                                .GroupBy(a => a.ApproverTypeID)
+
+                                                .ToList();
+                                            }
+
+                                            @foreach (var group in approvalGroups)
+                                            {
+                                                var approvalType = group.First().ApproverType;
+                                                var approvalTypeName = approvalType != null ? approvalType.TypeName : $"Approval Type {group.Key}";
+
+                                                <div class="approval-stage">
+                                                    <div class="approval-stage-header">
+                                                        <h5>@approvalTypeName</h5>
+                                                    </div>
+                                                    <div class="approval-stage-content">
+                                                        @foreach (var approval in group)
+                                                        {
+                                                            string statusClass = "pending";
+                                                            string statusText = "Pending Approval";
+
+                                                            if (approval.Action == Constants.ApprovalActionApproved)
+                                                            {
+                                                                statusClass = "approved";
+                                                                statusText = "Approved";
+                                                            }
+                                                            else if (approval.Action == Constants.ApprovalActionRejected)
+                                                            {
+                                                                statusClass = "rejected";
+                                                                statusText = "Rejected";
+                                                            }
+                                                            else if (approval.Action == 3) // Auto-skipped approvals
+                                                            {
+                                                                statusClass = "auto-skipped";
+                                                                statusText = "Auto-Skipped";
+                                                            }
+
+                                                            <div class="approver-card @statusClass">
+                                                                <div class="approver-header">
+                                                                    <div class="approver-avatar">
+                                                                        <span class="material-icons">account_circle</span>
+                                                                    </div>
+                                                                    <div class="approver-info">
+                                                                        @if (approval.ApproverGUID.HasValue)
+                                                                        {
+                                                                            <div class="approver-name">@Mailer.GetEmployeeFullNamebyGUID((Guid)approval.ApproverGUID)</div>
+                                                                        }
+
+                                                                        <div class="approval-status">@statusText</div>
+                                                                    </div>
+                                                                </div>
+
+                                                                @if (!string.IsNullOrEmpty(approval.Comments))
+                                                                {
+                                                                    <div class="comments-container">
+                                                                        <div class="comments-badge" title="@approval.Comments">
+                                                                            <span class="material-icons comment-icon">comment</span>
+                                                                            <span class="comments-label">Comments</span>
+                                                                        </div>
+                                                                    </div>
+                                                                }
+
+                                                                @if (approval.ActionDate.HasValue)
+                                                                {
+                                                                    <div class="approval-date">
+                                                                        <span class="material-icons date-icon">event</span>
+                                                                        <span>@approval.ActionDate.Value.ToString("yyyy-MM-dd HH:mm")</span>
+                                                                    </div>
+                                                                }
+                                                            </div>
+                                                        }
+                                                    </div>
+                                                </div>
+                                            }
+                                        </div>
+                                    }
+
+                                    else
+                                    {
+                                        <div class="alert alert-info">
+                                            No approval data available for this request.
+                                        </div>
+                                    }
+                                </div>
+                            </ContentTemplate>
+                        </TabItem>
+
+                    }
+
+                }
+                @if (Request.ID > 0)
+                {
+                    var idx = 0;
+                    @foreach ((RequestItem item, int index) in Request.RequestItems.Select((item, index) => (item, index)))
+                    {
+                        idx = idx + 1;
+                        <TabItem>
+                            <HeaderTemplate>
+                                <div class="header-tab-custom d-flex justify-content-start align-items-center">
+                                    <span class="material-icons tab-icon  mr-2">shopping_cart</span>
+                                    @if (item.ID > 0)
+                                    {
+                                        <span class="tab-title">@($"Item {index + 1}")</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="tab-title" style="color:red"><b>New Item</b></span>
+                                    }
+
+                                </div>
+                            </HeaderTemplate>
+                            <ContentTemplate>
+                                <div class="tab-pane-custom">
+
+                                    @if (isWaiting2)
+                                    {
+                                        <div id="cover"><div class="spinner-border" style="margin-top:15%" role="status"></div></div>
+                                    }
+                                    
+
+                                   @*  <div class="char-limit">If the page content is empty, please refresh and try again</div> *@
+                                    <ItemForm Item="@item" isEditMode=@isEditMode @key="item.ID" ></ItemForm>
+                                </div>
+                            </ContentTemplate>
+
+                        </TabItem>
+                        idx = idx + 1;
+                    }
+
+                }
+             
+            </TabItems>
+        </SfTab>
+
+
+
+
+    </div>
+
+}
+else
+{
+    <br />
+    <div class="spinner-border" role="status"></div>
+}
+
+
+
+
+

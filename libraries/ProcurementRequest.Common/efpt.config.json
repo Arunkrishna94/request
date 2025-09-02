@@ -1,0 +1,127 @@
+﻿{
+   "CodeGenerationMode": 2,
+   "ContextClassName": "ProcurementRequestContext",
+   "ContextNamespace": "ProcurementRequest.Common",
+   "DefaultDacpacSchema": null,
+   "FilterSchemas": false,
+   "IncludeConnectionString": true,
+   "ModelNamespace": "ProcurementRequest.Common",
+   "OutputContextPath": "Data\\DataModels",
+   "OutputPath": "Data\\Entities",
+   "PreserveCasingWithRegex": true,
+   "ProjectRootNamespace": "",
+   "Schemas": null,
+   "SelectedHandlebarsLanguage": 0,
+   "SelectedToBeGenerated": 0,
+   "T4TemplatePath": null,
+   "Tables": [
+      {
+         "Name": "[dbo].[AccountType]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[Approvals]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[ApprovalType]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[BusinessUnit]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[Buyer]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[CostCenter]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[Country]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[Currency]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[ItemAccount]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[ItemAttachment]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[MaterialGroups]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[Plant]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[PlantApprovers]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[ProfitCenter]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[Request]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[RequestAttachment]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[RequestItem]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[RequestLogs]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[Status]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[Unit]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[UserRole]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[Vendor]",
+         "ObjectType": 0
+      }
+   ],
+   "UiHint": "s011ddb0001.ProcurementRequest.dbo",
+   "UncountableWords": null,
+   "UseBoolPropertiesWithoutDefaultSql": false,
+   "UseDatabaseNames": true,
+   "UseDateOnlyTimeOnly": false,
+   "UseDbContextSplitting": false,
+   "UseFluentApiOnly": false,
+   "UseHandleBars": false,
+   "UseHierarchyId": false,
+   "UseInflector": true,
+   "UseLegacyPluralizer": false,
+   "UseManyToManyEntity": false,
+   "UseNoDefaultConstructor": false,
+   "UseNoObjectFilter": false,
+   "UseNodaTime": false,
+   "UseNullableReferences": false,
+   "UseSchemaFolders": false,
+   "UseSchemaNamespaces": false,
+   "UseSpatial": false,
+   "UseT4": false
+}

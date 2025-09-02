@@ -1,0 +1,116 @@
+@charset "utf-8";
+/* CSS Document */
+
+/* Approval Chain */
+.approval-chain-requestor {
+  font-size: 1.2em;
+  min-width: 400px;
+  padding: 2em;
+  border: 1px solid #0039C1;
+  border-top: 4px solid #0039C1;
+  color: #0039C1;
+  margin-bottom: 2.5em;
+  background: #fff;
+  z-index: 100;
+  position: relative;
+  background: #fff;
+  border: 1px solid #0039C1;
+}
+.approval-chain-requestor:after, .approval-chain-requestor:before {
+  top: 100%;
+  left: 50%;
+  border: solid transparent;
+  content: " ";
+  height: 0;
+  width: 0;
+  position: absolute;
+  pointer-events: none;
+}
+.approval-chain-requestor:after {
+  border-color: rgba(255, 255, 255, 0);
+  border-top-color: #fff;
+  border-width: 30px;
+  margin-left: -30px;
+}
+.approval-chain-requestor:before {
+  border-color: rgba(0, 57, 193, 0);
+  border-top-color: #0039C1;
+  border-width: 31px;
+  margin-left: -31px;
+}
+.arrow_box {
+  position: relative;
+  background: #f6f6f6;
+  border: 1px solid #00B250;
+  margin-bottom: 50px;
+}
+.arrow_box:after, .arrow_box:before {
+  top: 100%;
+  left: 50%;
+  border: solid transparent;
+  content: " ";
+  height: 0;
+  width: 0;
+  position: absolute;
+  pointer-events: none;
+}
+.arrow_box:after {
+  border-color: rgba(255, 255, 255, 0);
+  border-top-color: #f6f6f6;
+  border-width: 30px;
+  margin-left: -30px;
+}
+.arrow_box:before {
+  border-color: rgba(0, 178, 80, 0);
+  border-top-color: #00B250;
+  border-width: 31px;
+  margin-left: -31px;
+}
+.approval-chain-icon {
+  width: 50px;
+}
+.approval-chain {
+  min-width: 400px;
+  position: relative;
+  top: -30px;
+  padding: 2em 2em 0;
+  border: 1px solid #00B250;
+  background: #f6f6f6;
+}
+.box-cyan {
+  background-color: #f6f6f6;
+  border: 1px solid var(--primary);
+  min-width: 400px;
+  padding: 2em 2em 0;
+  margin: 1.5em 0 2em 0;
+}
+.util-1 {
+  font-size: .75em;
+}
+.approval-utils {
+  text-align: center;
+  font-size: .75em;
+  padding: 4px 0;
+  border-top: 1px solid #ddd;
+  border-bottom: 1px solid #ddd;
+  background: #fff;
+  margin: 2em 0 3em 0;
+}
+.approval-chain {
+    min-width: 400px;
+    position: relative;
+    top: -30px;
+    padding: 2em;
+    border: 1px solid #00B250;
+    background: #f6f6f6;
+    font-size: 1.2em;
+}
+@media (max-width: 768px) {
+  .status-small-wrapped {
+    margin-top: .5em;
+  }
+  .approval-chain .approval-chain-icon {
+    width: 35px;
+  }
+}
+/* /Approval Process */

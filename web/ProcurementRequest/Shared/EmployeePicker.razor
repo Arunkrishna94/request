@@ -1,0 +1,117 @@
+﻿
+@using Syncfusion.Blazor.Buttons;
+@using Syncfusion.Blazor.Popups;
+
+
+@if (isDisplay)
+{
+    <table border="0" class="displayTable">
+        <tr>
+            <td>
+                @nameDisplayText
+            </td>
+            <td style="padding-left: 15px">
+                @if (ShowChange)
+                {
+                    <SfButton Type="button" OnClick="ChangeEmployee">Change</SfButton>
+                }
+                @if (ShowClear)
+                {
+                    <SfButton Type="button" OnClick="ClearEmployee">Clear</SfButton>
+                }
+
+            </td>
+        </tr>
+    </table>
+}
+else // is searching
+{
+    @* <SfTooltip>
+       <ContentTemplate>
+            Enter one of the following:
+            <ul>
+                <li>
+                    last name
+                </li>
+                <li>
+                    last name, first name
+                </li>
+                <li>
+                    personnel number
+                </li>
+            </ul>
+            Partial names are excepted.
+       </ContentTemplate>
+             
+           
+    </SfTooltip> *@
+
+    <table>
+        <tr>
+            <td style="padding-right:5px">
+                <SfTooltip Target="#txtbox1" OpensOn="Click">
+                    <ContentTemplate>
+                            Enter one of the following:
+                            <ul>
+                                <li>
+                                    last name
+                                </li>
+                                <li>
+                                    last name, first name
+                                </li>
+                                <li>
+                                    personnel number
+                                </li>
+                            </ul>
+                            Partial names are excepted.
+                    </ContentTemplate>
+                     <ChildContent>
+
+                        <SfTextBox Width="300px" ID="txtbox1" @oninput="OnSearchEntry" @onkeyup="@(e => SearchEntryKeyUp(e))" @ref="theSearchEntry" Created="OnSearchEntryCreated" CssClass="@searchEntryCssClass" title="Enter last name,(first name,last name), or personnel number" ></SfTextBox>
+                    </ChildContent>
+                </SfTooltip>
+            </td>
+            <td style="vertical-align:bottom">
+                <SfButton Type="button" OnClick="GetResults" Id="btnFind" >Find</SfButton>
+
+                @if (showCancel)
+                {
+                    <SfButton Type="button" OnClick="CancelChange">Cancel</SfButton>
+                }
+
+            </td>
+        </tr>
+    </table>
+
+   
+
+
+    @if (showGrid)
+    {
+        <div style="max-width:1000px">
+            <SfGrid @ref="@theGrid" DataSource="@gridData" ID="gridResults">
+                <GridSelectionSettings Type="Syncfusion.Blazor.Grids.SelectionType.Single"></GridSelectionSettings>
+                <GridEvents RowSelected="OnSelect" TValue="EmployeeSearchResult"></GridEvents>
+                <GridColumns>
+                    <GridColumn Field=@nameof(EmployeeSearchResult.Text) />
+                    <GridColumn Field=@nameof(EmployeeSearchResult.PositionText) />
+                    <GridColumn Field=@nameof(EmployeeSearchResult.OrgLevel4Text) />
+                </GridColumns>
+            </SfGrid>
+        </div>
+    }
+}
+
+ 
+<style>
+
+    #gridResults.e-grid .e-gridheader .e-columnheader {
+        display: none;
+    }
+
+    #gridResults.e-grid .e-row:hover {
+        cursor: pointer;
+    }
+</style>
+ 
+

@@ -1,0 +1,435 @@
+@charset "utf-8";
+/* CSS Document */
+
+.card {
+  display: flex;
+  flex-direction: column;
+  margin: 0 0 30px 0;
+  position: relative;
+  min-width: 0;
+  word-wrap: break-word;
+  background-color: #fff;
+  background-clip: border-box;
+  border: 1px solid #ccc;
+  color: #333
+}
+a.card:focus, a.card:hover {
+  text-decoration: none;
+  color: initial
+}
+.card-cover-image {
+  border: none;
+  background-size: cover;
+  min-height: 200px
+}
+.card-img {
+  width: 100%;
+  flex-shrink: 0
+}
+.card-body {
+  flex: 1 1 auto;
+  /*z-index: 10;*/
+  padding: 24px
+}
+.card-body.align-bottom {
+  margin-top: auto !important;
+  flex: none
+}
+.card-list {
+  padding: 0;
+  list-style: none
+}
+.card-list .card-list-item {
+  margin-bottom: 24px
+}
+.card-list .card-list-item:last-child {
+  margin-bottom: 0
+}
+.card-list .card-list-item > :last-child {
+  margin-bottom: 0
+}
+.card-list .card-list-item [class*=col-] > :last-child {
+  margin-bottom: 0
+}
+.card-footer {
+  padding: 0 24px 24px 24px
+}
+.card-profile {
+  margin-bottom: 12px
+}
+.card-profile img {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%
+}
+.card-pretitle {
+  margin-bottom: 8px;
+  color: #858585
+}
+.card-title {
+  margin-bottom: 16px
+}
+.card-subtitle {
+  margin-bottom: 24px
+}
+.card-text {
+    /*font-size: .9375rem;*/
+    font-size: .875rem;
+}
+.card .list-item {
+  color: var(--primary);
+}
+.card-list:last-child, .card-pretitle:last-child, .card-subtitle:last-child, .card-text:last-child, .card-title:last-child {
+  margin-bottom: 0
+}
+.card-lapel {
+    position: relative;
+    top: 15px;
+    margin-bottom: 60px;
+    padding: 8px 24px 6px 24px;
+    width: 150px;
+    text-align: left;
+    font-size: 12px;
+    text-transform: uppercase
+}
+.card-color-swatch {
+    border-radius: 0px;
+}
+@media (min-width:768px) {
+  .card-lapel {
+    margin-bottom: 120px
+  }
+}
+.card-img-overlay {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  padding: 1.25rem
+}
+.card-header {
+  padding: 24px 24px 0 24px;
+  margin-bottom: 0;
+  font-family: var(--ff-ss);
+  font-weight: 700
+}
+[class*=card-bar-] {
+  border-top: none
+}
+[class*=card-bar-]:before {
+  content: '';
+  margin-right: -1px;
+  margin-left: -1px;
+  position: absolute;
+  width: calc(100% + 2px);
+  height: 6px;
+  background-color: var(--primary);
+}
+[class*=card-bar-].card-borderless:before, [class*=card-bar-].card-cover-image:before {
+  margin-right: 0;
+  margin-left: 0;
+  width: 100%
+}
+[class*=card-bar-] .gradient-layer {
+  height: calc(100% - 6px);
+  margin-top: 6px
+}
+.card-bar-orange:before {
+  background-color: #ef6623;
+  background-image: -webkit-linear-gradient(90deg, #ef6623, #ffc012);
+  background-image: -o-linear-gradient(90deg, #ef6623, #ffc012);
+  background-image: -moz-linear-gradient(90deg, #ef6623, #ffc012);
+  background-image: linear-gradient(90deg, #ef6623, #ffc012)
+}
+.card-bar-green:before {
+  background-color: #c9da2a;
+  background-image: -webkit-linear-gradient(90deg, #c9da2a, #4db757);
+  background-image: -o-linear-gradient(90deg, #c9da2a, #4db757);
+  background-image: -moz-linear-gradient(90deg, #c9da2a, #4db757);
+  background-image: linear-gradient(90deg, #c9da2a, #4db757)
+}
+.card-bar-green-dark:before {
+  background-color: #00a66c;
+  background-image: -webkit-linear-gradient(90deg, #00a66c, #00a9b4);
+  background-image: -o-linear-gradient(90deg, #00a66c, #00a9b4);
+  background-image: -moz-linear-gradient(90deg, #00a66c, #00a9b4);
+  background-image: linear-gradient(90deg, #00a66c, #00a9b4)
+}
+.card-bar-blue:before {
+  background-color: var(--primary);
+  background-image: -webkit-linear-gradient(90deg, var(--primary), #0075c5);
+  background-image: -o-linear-gradient(90deg, var(--primary), #0075c5);
+  background-image: -moz-linear-gradient(90deg, var(--primary), #0075c5);
+  background-image: linear-gradient(90deg, var(--primary), #0075c5)
+}
+.card-bar-blue-dark:before {
+  background-color: #0071bb;
+  background-image: -webkit-linear-gradient(90deg, #0071bb, #272ba7);
+  background-image: -o-linear-gradient(90deg, #0071bb, #272ba7);
+  background-image: -moz-linear-gradient(90deg, #0071bb, #272ba7);
+  background-image: linear-gradient(90deg, #0071bb, #272ba7)
+}
+.card-bar-purple:before {
+  background-color: #522e90;
+  background-image: -webkit-linear-gradient(90deg, #522e90, #bc1a8c);
+  background-image: -o-linear-gradient(90deg, #522e90, #bc1a8c);
+  background-image: -moz-linear-gradient(90deg, #522e90, #bc1a8c);
+  background-image: linear-gradient(90deg, #522e90, #bc1a8c)
+}
+.card-bar-red:before {
+  background-color: #eb008f;
+  background-image: -webkit-linear-gradient(90deg, #eb008f, #ec1c24);
+  background-image: -o-linear-gradient(90deg, #eb008f, #ec1c24);
+  background-image: -moz-linear-gradient(90deg, #eb008f, #ec1c24);
+  background-image: linear-gradient(90deg, #eb008f, #ec1c24)
+}
+.card-borderless {
+  border: none;
+  background-color: transparent
+}
+.card-borderless .card-body {
+  padding-left: 0;
+  padding-right: 0
+}
+.card-borderless .card-footer {
+  padding: 0
+}
+.close {
+  float: right;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1;
+  color: #858585;
+  text-shadow: 0 1px 0 #fff;
+  opacity: .5
+}
+.close:focus, .close:hover {
+  color: #858585;
+  text-decoration: none;
+  opacity: .75
+}
+button.close {
+  padding: 0;
+  background: 0 0;
+  border: 0;
+  -webkit-appearance: none
+}
+.card .list-item {
+  color: var(--primary);
+}
+.cardnotification {
+  color: white;
+  text-decoration: none;
+  position: relative;
+  display: inline-block;
+  border-radius: 2px;
+  padding:10px;
+}
+.cardnotification span img{
+    width:65%;
+}
+.cardnotification:hover {
+  background: transparent;
+}
+
+    .cardnotification .badge {
+        position: absolute;
+        top: -28px;
+        right: -87px;
+        padding: 5px 8px;
+        border-radius: 11px;
+        background-color: #FF8000;
+        color: #ffffff;
+        border: 1px #ffffff solid;
+        font-size: 11px;
+        font-family: 'univia-pro', sans-serif;
+    }
+
+        .cardnotification .badge:hover {
+            background-color: #e97501;
+            cursor: pointer;
+        }
+/*****Bandita added***/
+.icon-font75{
+    font-size:75px !important;
+}
+.card-icon .material-icons {
+    font-size: 75px;
+}
+a.card:hover {
+    color: #272BA7;
+}
+.card-body{
+    padding:30px;
+}
+.card-title{
+    font-weight:600;
+    font-size:1.3rem;
+    margin-bottom:15px !important;
+}
+.card-equ-height{
+    min-height:225px;
+}
+.card-body .dropdown .btn, .card-body .dropdown .dropdown-menu {
+    min-width: 100%;
+}
+.more-menu-info {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    z-index: 1000;
+}
+.more-menu-info a{
+    cursor:pointer;
+}
+.more-menu-info .material-icons{
+    font-size:30px;
+}
+.more-menu-info ul li a{
+    display:block;
+    padding: 4px 9px;
+    font-size: 12px;
+    color: #262BA7;
+    text-decoration:none;
+    font-family: 'univia-pro', sans-serif;
+    font-weight:500;
+}
+.more-menu-info ul li:hover a{
+    background-color:#f4f4f4;
+}
+.more-menu-info .dropdown-menu {
+    position: absolute;
+    transform: translate3d(0px, 28px, 0px);
+    top: 0px;
+    right: 0 !important;
+    left: auto !important;
+    will-change: transform;
+}
+.appNotes {
+    padding: 10px 0px;
+    box-shadow: 0px 2px 5px #00000029;
+}
+/****** card menu slider*****/
+.pn-ProductNav_Wrapper {
+    position: relative;
+    padding: 0 11px;
+    box-sizing: border-box;
+    border: 1px solid #CCCCCC;
+    border-radius: 3px;
+    background-color: #f7f7f7;
+    margin: 11px;
+}
+
+.pn-ProductNav {
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+    white-space: nowrap;
+    position: relative;
+    font-size: 0;
+}
+
+.js .pn-ProductNav {
+    -ms-overflow-style: -ms-autohiding-scrollbar;
+}
+
+    .js .pn-ProductNav::-webkit-scrollbar {
+        display: none;
+    }
+
+.pn-ProductNav_Contents {
+    float: left;
+    transition: transform 0.2s ease-in-out;
+    position: relative;
+}
+
+.pn-ProductNav_Contents-no-transition {
+    transition: none;
+}
+
+.pn-ProductNav_Link {
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    border: 1px solid transparent;
+    padding: 0 11px;
+}
+
+    .pn-ProductNav_Link[aria-selected=true] {
+    }
+
+.pn-Advancer {
+    /* Reset the button */
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+    background: transparent;
+    padding: 0;
+    border: 0;
+    /* Now style it as needed */
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    /* Set the buttons invisible by default */
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+
+    .pn-Advancer:focus {
+        outline: 0;
+    }
+
+    .pn-Advancer:hover {
+        cursor: pointer;
+    }
+
+.pn-Advancer_Left {
+    left: 0;
+    padding: 0px 10px;
+    background-color: #f7f7f7;
+}
+
+[data-overflowing=both] ~ .pn-Advancer_Left, [data-overflowing=left] ~ .pn-Advancer_Left {
+    opacity: 1;
+}
+
+.pn-Advancer_Right {
+    right: 0;
+    padding: 0px 10px;
+    background-color: #f7f7f7;
+}
+
+[data-overflowing=both] ~ .pn-Advancer_Right, [data-overflowing=right] ~ .pn-Advancer_Right {
+    opacity: 1;
+}
+
+.pn-Advancer_Icon {
+    width: 10px;
+    height: 44px;
+    fill: #333333;
+}
+
+
+/****** end card menu slider*****/
+
+@media screen and (max-width: 992px) {
+    .more-menu-info .dropdown-menu {
+        right: auto !important;
+        left: -20px !important;
+    }
+
+
+}
+@media screen and (max-width: 992px) {
+    #expand {
+        width: 100%;
+        text-align: center;
+    }
+    
+}
+
+    

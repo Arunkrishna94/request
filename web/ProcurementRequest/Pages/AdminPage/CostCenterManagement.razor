@@ -1,0 +1,518 @@
+@page "/admin/costcenters"
+@using CommScope.AppHelper
+@using ProcurementRequest.Common
+@using ProcurementRequest.Common.Business
+@using Microsoft.AspNetCore.Authorization
+@using System.Text.Encodings.Web
+@using System.ComponentModel.DataAnnotations
+@using Microsoft.AspNetCore.WebUtilities
+@inject IJSRuntime JSRuntime
+@inject HtmlEncoder HtmlEncoder
+@attribute [Authorize]
+
+@if (isLoaded)
+{
+    @if (isWaiting)
+    {
+        <div id="cover"><div class="spinner-border" style="margin-top:15%" role="status"></div></div>
+    }
+    
+  
+
+    <div class="d-flex justify-content-between bg-light mb-3 bg-btm">
+        <div class="breadcrumbs">
+            <p>
+                <a href="/">
+                    <span aria-hidden="true"></span> Home
+                </a>
+                > Cost Centers
+            </p>
+        </div>
+    </div>
+
+    <div class="container">
+        @if (!AppUser.IsAdminUser)
+        {
+            <div class="alert alert-danger" role="alert">
+                <span class="material-icons">error</span> You do not have permission to access this page.
+            </div>
+        }
+        else
+        {
+            <div class="row mb-3">
+                <div class="col-md-6">
+                    <div class="form-group">
+                        <label for="plantSelect">Plant:</label>
+                        <SfDropDownList TValue="int" TItem="Plant" @bind-Value="selectedPlantId"
+                                      Placeholder="Select plant" DataSource="@plants"
+                                      AllowFiltering="true" FilterBarPlaceholder="Search plants..."
+                                      ShowClearButton="true" PopupHeight="300px"
+                                     >
+                            <DropDownListEvents TValue="int" TItem="Plant" ValueChange="OnPlantChanged"></DropDownListEvents>
+                            <DropDownListFieldSettings Text="Display" Value="ID"></DropDownListFieldSettings>
+                        </SfDropDownList>
+                    </div>
+                </div>
+                <div class="col-md-6 text-right align-self-end">
+                    <SfButton OnClick="@(() => OpenCostCenterDialog(null))" CssClass="e-primary">
+                        <span class="material-icons" style="font-size: 16px; vertical-align: text-bottom;">add</span> Add Cost Center
+                    </SfButton>
+                </div>
+            </div>
+
+            <SfGrid DataSource="@costCenters" AllowPaging="true" AllowSorting="true" AllowFiltering="true" AllowExcelExport="true"
+                    TValue="CostCenter" EnablePersistence="true" 
+                    AllowTextWrap="true" AllowResizing="true" AutoFitColumns="true">
+                <GridPageSettings PageSize="50"></GridPageSettings>
+                <GridFilterSettings Type="Syncfusion.Blazor.Grids.FilterType.Excel"></GridFilterSettings>
+                <GridTextWrapSettings WrapMode="WrapMode.Content"></GridTextWrapSettings>
+                <GridColumns>
+                    <GridColumn HeaderText="ID" Field="ID" IsPrimaryKey="true"  TextAlign="TextAlign.Center"  Visible=false/>
+                    <GridColumn HeaderText="SAP Code" Field="SAPCode" Width="120" />
+                    <GridColumn HeaderText="Description" Field="Description" Width="250" />
+                    <GridColumn HeaderText="Owner" Field="OwnerUserName" Width="180" />
+                 @*    <GridColumn HeaderText="Plant" Field="Plant.Display" Width="150" /> *@
+                    <GridColumn HeaderText="Status" Width="120" TextAlign="TextAlign.Center">
+                        <Template>
+                            @{
+                                var costCenter = (context as CostCenter);
+                                if (costCenter.Active == true)
+                                {
+                                    <span class="badge badge-success">Active</span>
+                                }
+                                else
+                                {
+                                    <span class="badge badge-secondary">Inactive</span>
+                                }
+                            }
+                        </Template>
+                    </GridColumn>
+                    <GridColumn HeaderText="Actions" Width="200" TextAlign="TextAlign.Center">
+                        <Template>
+                            @{
+                                var costCenter = (context as CostCenter);
+                                <div class="action-buttons">
+                                    <SfButton OnClick="@(() => OpenCostCenterDialog(costCenter))" CssClass="e-flat e-primary" IconCss="e-icons e-edit" IconPosition="IconPosition.Left" Content="Edit"></SfButton>
+                                    @if (costCenter.Active == true)
+                                    {
+                                        <SfButton OnClick="@(() => OpenDeactivateDialog(costCenter))" CssClass="e-flat e-danger" IconCss="e-icons e-delete" IconPosition="IconPosition.Left" Content="Delete"></SfButton>
+                                    }
+                                </div>
+                            }
+                        </Template>
+                    </GridColumn>
+                </GridColumns>
+            </SfGrid>
+
+            <SfDialog @bind-Visible="@isCostCenterDialogVisible" Width="600px" IsModal="true" ShowCloseIcon="true" 
+                      Header="@(editingCostCenter?.ID > 0 ? "Edit Cost Center" : "Add Cost Center")">
+                <DialogTemplates>
+                    <Content>
+                        <EditForm Model="@costCenterModel" OnValidSubmit="HandleValidSubmit">
+                            <DataAnnotationsValidator />
+                            @{
+                                bool isEnabled = editingCostCenter?.ID == null;
+                            }
+                            <div class="form-group">
+                                <label for="sapCode">SAP Code <span class="text-danger">*</span></label>
+                                
+                                    <!-- Editable when creating new -->
+                                    <SfTextBox ID="sapCode" @bind-Value="costCenterModel.SAPCode" Placeholder="Enter SAP Code" MaxLength="50" Enabled=@isEnabled></SfTextBox>
+                                    <ValidationMessage For="@(() => costCenterModel.SAPCode)" />
+                               
+                                @if (!string.IsNullOrEmpty(sapCodeError))
+                                {
+                                    <div class="text-danger">@sapCodeError</div>
+                                }
+                            </div>
+                            <div class="form-group">
+                                <label for="description">Description <span class="text-danger">*</span></label>
+                                <SfTextBox ID="description" @bind-Value="costCenterModel.Description" Placeholder="Enter Description" MaxLength="200"></SfTextBox>
+                                <ValidationMessage For="@(() => costCenterModel.Description)" />
+
+                               
+                            </div>
+                            <div class="form-group">
+                                <label for="ownerSelect">Cost Center Owner <span class='text-danger'>*</span></label>
+                                <EmployeePicker SetFocus="true" Value="@costCenterModel.OwnerGUID" ValueChanged="SetOwner" ShowChange=true></EmployeePicker>
+                             
+                                @if (costCenterModel.Active && (costCenterModel.OwnerGUID == null ||  costCenterModel.OwnerGUID == Guid.Empty))
+                                {
+                                    <div class="text-danger">Owner is required for active cost centers</div>
+                                }
+                            </div>
+                            <div class="form-group">
+                                <label for="plantSelect">Plant <span class="text-danger">*</span></label>
+                              
+                                  
+                                    <!-- Editable when creating new -->
+                                    <SfDropDownList TValue="int" TItem="Plant" @bind-Value="costCenterModel.PlantID" Enabled=@isEnabled
+                                                    Placeholder="Select plant" DataSource="@plants"
+                                                  AllowFiltering="true" FilterBarPlaceholder="Search plants...">
+                                        <DropDownListFieldSettings Text="Display" Value="ID"></DropDownListFieldSettings>
+                                    </SfDropDownList>
+                                    <ValidationMessage For="@(() => costCenterModel.PlantID)" />
+                               
+                            </div>
+                            <div class="form-group">
+                                <div class="form-check">
+                                    <SfCheckBox @bind-Checked="costCenterModel.Active" Label="Active"></SfCheckBox>
+                                </div>
+                            </div>
+                            <div class="text-right mt-4">
+                                <button type="button" class="btn btn-secondary" @onclick="CloseCostCenterDialog" @onclick:preventDefault>Cancel</button>
+                                <SfButton Type="ButtonType.Submit" CssClass="btn btn-primary" IsPrimary=true>Save</SfButton>
+                            </div>
+                        </EditForm>
+                    </Content>
+                </DialogTemplates>
+            </SfDialog>
+
+            <SfDialog @bind-Visible="@isDeactivateDialogVisible" Width="400px" IsModal="true" ShowCloseIcon="true" Header="Confirm Deactivation">
+                <DialogTemplates>
+                    <Content>
+                        <p>Are you sure you want to deactivate the cost center "@deactivatingCostCenter?.Description" (@deactivatingCostCenter?.SAPCode)?</p>
+                        <div class="text-right mt-4">
+                            <button type="button" class="btn btn-secondary" @onclick="CloseDeactivateDialog" @onclick:preventDefault>Cancel</button>
+                            <button type="button" class="btn btn-danger" @onclick="DeactivateCostCenter" @onclick:preventDefault>Delete</button>
+                        </div>
+                    </Content>
+                </DialogTemplates>
+            </SfDialog>
+
+          
+        }
+    </div>
+}
+else
+{
+    <div class="spinner-border" role="status"></div>
+}
+
+@code {
+    [CascadingParameter]
+    private AppUser AppUser { get; set; }
+    [CascadingParameter]
+    private AppSettings AppSettings { get; set; }
+
+
+    [Inject]
+    private NavigationManager navigationManager { get; set; }
+
+    private List<CostCenter> costCenters = new List<CostCenter>();
+    private List<Plant> plants = new List<Plant>();
+    private int selectedPlantId;
+    private bool isLoaded = false;
+    private bool isWaiting = false;
+    private string pageName = "Cost Center Management";
+    private bool isCostCenterDialogVisible = false;
+    private bool isDeactivateDialogVisible = false;
+    private CostCenter editingCostCenter;
+    private CostCenter deactivatingCostCenter;
+    private CostCenterModel costCenterModel = new CostCenterModel();
+    private string sapCodeError = string.Empty;
+    private EmployeePicker employeePicker;
+
+    protected override async Task OnInitializedAsync()
+    {
+        try
+        {
+            // Security: Check if the user is an admin
+            if (AppUser == null || !AppUser.IsAdminUser)
+            {
+                // Still load the page to show the access denied message
+                isLoaded = true;
+                navigationManager.NavigateTo("/accessdenied");
+                return;
+            }
+
+            isWaiting = true;
+            await LoadPlantsAsync();
+            isLoaded = true;
+        }
+        catch (Exception ex)
+        {
+            // Security: Log the exception but don't expose sensitive details to the user
+            Console.WriteLine($"Error initializing cost center management: {ex.Message}");
+        }
+        finally
+        {
+            isWaiting = false;
+        }
+    }
+
+    private async Task LoadPlantsAsync()
+    {
+        try
+        {
+            // Load all plants for admin users
+            plants = await ProcurementRequest.Common.Business.RequestService.GetAllActivePlantsAsync();
+        }
+        catch (Exception ex)
+        {
+            // Security: Log the exception but don't expose sensitive details to the user
+            Console.WriteLine($"Error loading plants: {ex.Message}");
+            await JSRuntime.InvokeVoidAsync("alert", "An error occurred while loading plants. Please try again later.");
+        }
+    }
+
+    private async Task OnPlantChanged(@Syncfusion.Blazor.DropDowns.ChangeEventArgs<int, Plant> args)
+    {
+        int plantId = Convert.ToInt16(args.Value);
+        if (plantId <= 0)
+        {
+            costCenters.Clear();
+            return;
+        }
+
+        try
+        {
+            isWaiting = true;
+            costCenters = await CostCenterService.GetCostCentersByPlantAsync(plantId);
+        }
+        catch (Exception ex)
+        {
+            // Security: Log the exception but don't expose sensitive details to the user
+            Console.WriteLine($"Error loading cost centers: {ex.Message}");
+            await JSRuntime.InvokeVoidAsync("alert", "An error occurred while loading cost centers. Please try again later.");
+        }
+        finally
+        {
+            isWaiting = false;
+        }
+    }
+
+    private void OpenCostCenterDialog(CostCenter costCenter)
+    {
+        editingCostCenter = costCenter;
+        sapCodeError = string.Empty;
+
+        if (costCenter == null)
+        {
+            // New cost center
+            costCenterModel = new CostCenterModel
+            {
+                Active = true,
+                PlantID = selectedPlantId
+            };
+        }
+        else
+        {
+
+
+            // Edit existing cost center
+            costCenterModel = new CostCenterModel
+            {
+                ID = costCenter.ID,
+                SAPCode = costCenter.SAPCode,
+                Description = costCenter.Description,
+
+                OwnerGUID = costCenter.OwnerGUID,
+                PlantID = costCenter.PlantID ?? 0,
+                Active = costCenter.Active ?? false
+            };
+        }
+
+        isCostCenterDialogVisible = true;
+    }
+
+    private void CloseCostCenterDialog()
+    {
+        isCostCenterDialogVisible = false;
+    }
+
+    private void OpenDeactivateDialog(CostCenter costCenter)
+    {
+        deactivatingCostCenter = costCenter;
+        isDeactivateDialogVisible = true;
+    }
+
+    private void CloseDeactivateDialog()
+    {
+        isDeactivateDialogVisible = false;
+    }
+
+    private async Task DeactivateCostCenter()
+    {
+        if (deactivatingCostCenter == null)
+        {
+            return;
+        }
+
+        try
+        {
+            isWaiting = true;
+            bool success = await CostCenterService.DeactivateCostCenterAsync(deactivatingCostCenter.ID);
+
+            if (success)
+            {
+                // Refresh the cost centers list
+                costCenters= await CostCenterService.GetCostCentersByPlantAsync(selectedPlantId);
+                await JSRuntime.InvokeVoidAsync("alert", "Cost center deactivated successfully.");
+            }
+            else
+            {
+                await JSRuntime.InvokeVoidAsync("alert", "Failed to deactivate cost center. Please try again.");
+            }
+        }
+        catch (Exception ex)
+        {
+            // Security: Log the exception but don't expose sensitive details to the user
+            Console.WriteLine($"Error deactivating cost center: {ex.Message}");
+            await JSRuntime.InvokeVoidAsync("alert", "An error occurred while deactivating the cost center. Please try again later.");
+        }
+        finally
+        {
+            isDeactivateDialogVisible = false;
+            isWaiting = false;
+        }
+    }
+
+    private async Task HandleValidSubmit()
+    {
+        // Additional validation for active cost centers requiring an owner
+        if (costCenterModel.Active && costCenterModel.OwnerGUID == null)
+        {
+            await JSRuntime.InvokeVoidAsync("alert", "Owner is required for active cost centers.");
+            return;
+        }
+
+        try
+        {
+            isWaiting = true;
+            sapCodeError = string.Empty;
+
+            // Check for duplicate SAP code
+            bool isDuplicate = await CostCenterService.IsSapCodeDuplicateAsync(
+                costCenterModel.SAPCode, 
+                costCenterModel.PlantID, 
+                costCenterModel.ID > 0 ? costCenterModel.ID : (int?)null);
+
+            if (isDuplicate)
+            {
+                sapCodeError = $"A cost center with SAP code '{costCenterModel.SAPCode}' already exists in this plant.";
+                isWaiting = false;
+                return;
+            }
+
+            if (costCenterModel.OwnerGUID == null || costCenterModel.OwnerGUID == Guid.Empty)
+            {
+                await JSRuntime.InvokeVoidAsync("alert", "Owner is required for cost centers.");
+                isWaiting = false;
+                return;
+            }
+
+            Employee employee = EmployeeHelper.GetForEmployeeGuid((Guid)costCenterModel.OwnerGUID, AppSettings.CorporateDirectoryConnectionString);
+            if (employee == null)
+            {
+                await JSRuntime.InvokeVoidAsync("alert", "Invalid owner selected.");
+                isWaiting = false;
+                return;
+            }
+
+            // Create or update the cost center
+           
+            CostCenter costCenter = new CostCenter
+                {
+                    ID = costCenterModel.ID,
+                    SAPCode = costCenterModel.SAPCode,
+                    Description = costCenterModel.Description,
+                    OwnerUserName = EmployeeHelper.GetFriendlyFullName(employee.FirstName, employee.LastName, employee.NickName),
+                    OwnerGUID = costCenterModel.OwnerGUID,
+                    PlantID = costCenterModel.PlantID,
+                    Active = costCenterModel.Active
+                  };
+
+            bool success;
+            if (costCenterModel.ID > 0)
+            {
+                // Update existing cost center
+                success = await CostCenterService.UpdateCostCenterAsync(costCenter);
+                if (success)
+                {
+                    await JSRuntime.InvokeVoidAsync("alert", "Cost center updated successfully.");
+                }
+                else
+                {
+                    await JSRuntime.InvokeVoidAsync("alert", "Failed to update cost center. Please try again.");
+                }
+            }
+            else
+            {
+                // Create new cost center
+                var createdCostCenter = await CostCenterService.CreateCostCenterAsync(costCenter);
+                success = createdCostCenter != null && createdCostCenter.ID > 0;
+                if (success)
+                {
+                    await JSRuntime.InvokeVoidAsync("alert", "Cost center created successfully.");
+                }
+                else
+                {
+                    await JSRuntime.InvokeVoidAsync("alert", "Failed to create cost center. Please try again.");
+                }
+            }
+
+            if (success)
+            {
+                // Refresh the cost centers list
+                
+                costCenters =  await CostCenterService.GetCostCentersByPlantAsync(selectedPlantId);
+                CloseCostCenterDialog();
+            }
+        }
+        catch (InvalidOperationException ex)
+        {
+            // Business logic exceptions
+            sapCodeError = ex.Message;
+        }
+        catch (Exception ex)
+        {
+            // Security: Log the exception but don't expose sensitive details to the user
+            Console.WriteLine($"Error saving cost center: {ex.Message}");
+            await JSRuntime.InvokeVoidAsync("alert", "An error occurred while saving the cost center. Please try again later.");
+        }
+        finally
+        {
+            isWaiting = false;
+        }
+    }
+
+
+      private async Task SetOwner(Guid? employeeGuid)
+        {
+            if (employeeGuid.HasValue)
+            {
+               
+               costCenterModel.OwnerGUID = employeeGuid.Value;
+            Employee employee = EmployeeHelper.GetForEmployeeGuid(employeeGuid.Value, AppSettings.CorporateDirectoryConnectionString);
+                costCenterModel.OwnerUserName = EmployeeHelper.GetFriendlyFullName(employee.FirstName, employee.LastName, employee.NickName);
+                
+
+            }
+        }
+
+
+    // Model class for the cost center form with validation attributes
+    public class CostCenterModel
+    {
+        public int ID { get; set; }
+
+        [Required(ErrorMessage = "SAP Code is required")]
+        [StringLength(50, ErrorMessage = "SAP Code cannot exceed 50 characters")]
+        public string SAPCode { get; set; }
+
+        [Required(ErrorMessage = "Description is required")]
+        [StringLength(200, ErrorMessage = "Description cannot exceed 200 characters")]
+        public string Description { get; set; }
+
+        public string OwnerUserName { get; set; }
+
+        public Guid? OwnerGUID { get; set; }
+
+        [Required(ErrorMessage = "Plant is required")]
+        [Range(1, int.MaxValue, ErrorMessage = "Please select a plant")]
+        public int PlantID { get; set; }
+
+        public bool Active { get; set; } = true;
+    }
+}

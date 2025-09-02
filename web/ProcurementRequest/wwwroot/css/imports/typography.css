@@ -1,0 +1,113 @@
+/* Base styles */
+.scale-table {
+    border: 1px #DEE2E6 solid;
+}
+.scale-table tr th {
+    border: 1px #DEE2E6 solid;
+    background-color:#333333;
+    color: #ffffff;
+    padding:15px;
+}
+.scale-table tr td{
+    padding:15px;
+}
+.scale-table tr:nth-child(even) {
+    background-color: #f2f2f2;
+}
+.nt {
+    color: #FF008F;
+}
+.na {
+    color: #00B250;
+}
+.s {
+    color: #00ADEF;
+}
+.ba{
+    color:#333;
+}
+.gr {
+    color: #00A9B4;
+}
+.attribute {
+    background-color: #666666;
+    box-shadow: 0px 1px 5px #000053;
+    color: #ffffff;
+    text-decoration: none;
+    margin-left: 25px;
+    padding: 0px 4px;
+}
+.highlight {
+    padding: 1rem;
+    /*margin: 1rem -15px;*/
+    background-color: #F5F5F5;
+    border: 1px solid #ccc;
+}
+
+code[class*=language-], pre[class*=language-] {
+    color: #333;
+    background: none;
+    text-shadow: 0 1px white;
+    font-family: Consolas, Monaco, "Andale Mono", "Ubuntu Mono", monospace;
+    text-align: left;
+    white-space: pre;
+    word-spacing: normal;
+    word-break: normal;
+    word-wrap: normal;
+    line-height: 1.5;
+    -moz-tab-size: 4;
+    -o-tab-size: 4;
+    tab-size: 4;
+    -webkit-hyphens: none;
+    -ms-hyphens: none;
+    hyphens: none;
+    margin-bottom:0px;
+}
+abbr[data-original-title], abbr[title] {
+    text-decoration: underline;
+    -webkit-text-decoration: underline;
+    text-decoration: underline;
+    cursor: help;
+    border-bottom: 0;
+}
+
+token.property, .token.tag, .token.boolean, .token.number, .token.constant, .token.symbol, .token.deleted {
+    color: #FF008F;
+}
+
+.token.selector, .token.attr-name, .token.string, .token.char, .token.builtin, .token.inserted {
+    color: #00B250;
+}
+
+.token.atrule, .token.attr-value, .token.keyword {
+    color: #00ADEF;
+}
+
+
+@media only screen and (max-width: 767px) {
+    .highlight {
+        padding: 1.5rem;
+        margin-right: 0;
+        margin-left: 0;
+    }
+
+    .scale-table tr th {
+        font-size: 12px;
+        border: 1px #DEE2E6 solid;
+        background-color: #333333;
+        color: #ffffff;
+        padding: 9px;
+        line-height: 15px;
+    }
+
+    .scale-table tr td {
+        padding: 9px;
+        font-size: 12px;
+    }
+}
+
+@media (max-width: 576px) {
+    .mt-sm-5 {
+        margin-top: 20px;
+    }
+}

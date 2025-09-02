@@ -1,0 +1,144 @@
+/* Dashboard Cards Custom Styling */
+
+/* Common Dashboard Card Styling */
+.dashboard-card,
+.approval-card {
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.dashboard-card:hover,
+.approval-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
+}
+
+.dashboard-card .card-body,
+.approval-card .card-body {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.dashboard-card .card-title,
+.approval-card .card-title {
+    font-weight: 600;
+    font-size: 1.3rem;
+    margin-top: 10px;
+    color: #333;
+    transition: all 0.3s ease;
+}
+
+.dashboard-card:hover .card-title,
+.approval-card:hover .card-title {
+    color: #272BA7;
+}
+
+.dashboard-card .card-text,
+.approval-card .card-text {
+    margin-top: 8px;
+    color: #666;
+    font-size: 0.9rem;
+}
+
+/* Card Icon Styling */
+.card-icon {
+    margin-bottom: 10px;
+    transition: all 0.3s ease;
+}
+
+.card-icon .material-icons {
+    font-size: 60px;
+    color: #555;
+    transition: all 0.3s ease;
+}
+
+.dashboard-card:hover .card-icon .material-icons,
+.approval-card:hover .card-icon img {
+    transform: scale(1.1);
+}
+
+/* New Requisition Card Specific */
+.new-req-card:hover .card-icon .material-icons {
+    color: #272BA7;
+}
+
+/* My Requisitions Card Specific */
+.my-req-card:hover .card-icon .material-icons {
+    color: #00a66c;
+}
+
+/* Approval Card Specific Styling */
+.approval-icon-container {
+    position: relative;
+    display: inline-block;
+}
+
+.approval-icon {
+    width: 75px !important;
+    height: auto;
+    transition: all 0.3s ease;
+}
+
+/* Animations */
+@keyframes pulse {
+    0% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.05);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+.pulse-animation {
+    animation: pulse 2s infinite ease-in-out;
+}
+
+@keyframes float {
+    0% {
+        transform: translateY(0px);
+    }
+    50% {
+        transform: translateY(-5px);
+    }
+    100% {
+        transform: translateY(0px);
+    }
+}
+
+.icon-animation {
+    animation: float 3s ease-in-out infinite;
+}
+
+/* Badge styling */
+.cardnotification .badge {
+    position: absolute;
+    top: -10px;
+    right: -10px;
+    padding: 5px 10px;
+    border-radius: 50%;
+    background-color: #FF8000;
+    color: #ffffff;
+    border: 2px #ffffff solid;
+    font-size: 14px;
+    font-weight: bold;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+    min-width: 30px;
+    min-height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+}
+
+.cardnotification .badge:hover {
+    background-color: #e97501;
+    transform: scale(1.1);
+}

@@ -1,0 +1,31 @@
+/* 表单元素的样式 */
+
+/* 字符限制提示样式 */
+.char-limit {
+    font-size: 0.85rem;
+    color: #6c757d;
+    font-style: italic;
+    margin-left: 5px;
+}
+
+/* 输入框计数器样式 */
+.e-input-group.e-control-wrapper .e-input-group-icon.char-count {
+    font-size: 0.75rem;
+    color: #6c757d;
+    position: absolute;
+    right: 8px;
+    bottom: 5px;
+    background: transparent;
+    border: none;
+    padding: 0;
+}
+
+/* 接近最大字符限制时的样式 */
+.char-limit-warning {
+    color: #e67e22;
+}
+
+/* 达到最大字符限制时的样式 */
+.char-limit-reached {
+    color: #e74c3c;
+}

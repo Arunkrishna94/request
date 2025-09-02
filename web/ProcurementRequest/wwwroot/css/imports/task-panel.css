@@ -1,0 +1,171 @@
+@charset "utf-8";
+/* CSS Document */
+
+/* TASK PANEL styles ------------------------------ */
+/* Common Tasks Panels - blue and gray ---------------------------- */
+.tasks-panel-2 {
+  background: var(--primary);
+  color: #fff;
+  padding: 1em;
+  margin-bottom: 1em;
+}
+.tasks-panel-2 a:link {
+  color: #fff;
+}
+.tasks-panel-2 a:visited {
+  color: #fff;
+}
+.tasks-panel-2 a:hover {
+  text-decoration: none;
+  color: #fff;
+}
+.tasks-panel-2 h3 {
+  font-size: 50px;
+}
+.tasks-panel-2 h3 a:link {
+  color: #fff;
+}
+.tasks-panel-2 h3 a:visited {
+  color: #fff;
+}
+.tasks-panel-2 h3 a:hover {
+  color: var(--primary);
+  text-decoration: none;
+}
+.tasks-panel-2 h3 .glyphicon {
+  font-size: 30px;
+  color: #bbb;
+  margin-right: .3em;
+}
+.zero-count {
+  background: #a4a4a4;
+  color: #e7e7e7;
+}
+.zero-count .glyphicon {
+  color: #f7f7f7;
+}
+.low-priority {
+  border: 1px solid #ddd;
+  background: #fff;
+  color: #666667;
+}
+.low-priority:hover {
+  background-color: #f7f7f7;
+  text-decoration: none;
+  text-shadow: 1px 1px 2px rgba(150, 150, 148, 1);
+}
+.low-priority .glyphicon {
+  color: #555;
+}
+.low-priority a:link {
+  color: #666667;
+}
+.low-priority a:visited {
+  color: #666667;
+}
+.low-priority a:hover {
+  color: #444;
+  text-decoration: none;
+}
+
+
+/* /Common tasks panels ---------------------------- */
+.panel {
+  margin-bottom: 1.5em;
+}
+.panel-heading {
+  background: #efefef;
+  color: #fff;
+  font-size: 16px;
+  padding: .8em 1.1em;
+}
+.panel-body {}
+.panel-body, .panel-body-2, .panel-body-3 {
+  padding: 1.5em;
+}
+.panel-2 {
+  border: 1px solid #ccc;
+  margin-bottom: 1.5em;
+}
+.panel-heading-2 {
+  padding: .8em 1.1em;
+}
+
+
+/* Featured TASK PANEL Style - has green border  **************************/
+.bordered {
+  border: 6px solid #a1cf32;
+  background: rgb(255, 255, 255);
+  background: -moz-linear-gradient(top, rgba(255, 255, 255, 1) 0%, rgba(241, 241, 241, 1) 38%, rgba(234, 234, 234, 1) 58%, rgba(246, 246, 246, 1) 100%);
+  background: -webkit-gradient(linear, left top, left bottom, color-stop(0%, rgba(255, 255, 255, 1)), color-stop(38%, rgba(241, 241, 241, 1)), color-stop(58%, rgba(234, 234, 234, 1)), color-stop(100%, rgba(246, 246, 246, 1)));
+  background: -webkit-linear-gradient(top, rgba(255, 255, 255, 1) 0%, rgba(241, 241, 241, 1) 38%, rgba(234, 234, 234, 1) 58%, rgba(246, 246, 246, 1) 100%);
+  background: -o-linear-gradient(top, rgba(255, 255, 255, 1) 0%, rgba(241, 241, 241, 1) 38%, rgba(234, 234, 234, 1) 58%, rgba(246, 246, 246, 1) 100%);
+  background: -ms-linear-gradient(top, rgba(255, 255, 255, 1) 0%, rgba(241, 241, 241, 1) 38%, rgba(234, 234, 234, 1) 58%, rgba(246, 246, 246, 1) 100%);
+  background: linear-gradient(to bottom, rgba(255, 255, 255, 1) 0%, rgba(241, 241, 241, 1) 38%, rgba(234, 234, 234, 1) 58%, rgba(246, 246, 246, 1) 100%);
+  filter: progid:DXImageTransform.Microsoft.gradient(startColorstr='#ffffff', endColorstr='#f6f6f6', GradientType=0);
+  background-color: rgba(153, 153, 153, 0.2);
+}
+.well-label {
+  float: left;
+  margin: 7px 0 0px 0px;
+  padding: 6px 10px;
+  font-size: 1.1em;
+  font-weight: bold;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: #333;
+  background: #a1cf32;
+  -webkit-border-radius: 4px;
+  -moz-border-radius: 4px;
+  border-radius: 4px;
+  border-top-left-radius: 0;
+  border-bottom-left-radius: 0;
+}
+.tasks-panel {
+  /*padding: 1em;*/
+  margin-bottom: 1em;
+}
+.tasks-panel a:link {
+  color: var(--primary);
+}
+.tasks-panel a:visited {
+  color: var(--primary);
+}
+.tasks-panel a:hover {
+  text-decoration: none;
+  color: #3071a9;
+}
+.tasks-panel h1 {
+  margin: 6px 0 6px -15px;
+  color: var(--primary);
+  font-size: 100px;
+  clear: both;
+}
+.tasks-panel h2 {
+  font-size: 65px;
+}
+.tasks-panel h2 a:link {
+  color: #74b8d5;
+}
+.tasks-panel h2 a:visited {
+  color: #74b8d5;
+}
+.tasks-panel h2 a:hover {
+  color: var(--primary);
+  text-decoration: none;
+}
+.tasks-panel a:link.btn-primary {
+  color: #fff;
+}
+.tasks-panel a:visited.btn-primary {
+  text-decoration: none;
+  color: #fff;
+}
+h1 .glyphicon {
+  font-size: 48px;
+  color: #999;
+  margin-right: .3em;
+}
+
+
+/* /Featured TASK PANEL Style - has green border  **************************/

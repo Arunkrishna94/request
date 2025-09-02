@@ -1,0 +1,36 @@
+@inject IJSRuntime jsRuntime
+@using CommScope.AppHelper
+
+@if (AppUser != null)
+{
+   
+    @if (AppUser.IsAdminUser)
+    {
+        <div class="menudevider"></div>
+        <div class="nav-item dropdown adminMenu" id="liAdmin" style="@showMenu">
+            <p class="topnavMenu" onclick="openNav()">MENU<span class="material-icons">menu</span></p>
+            <div class="toprightNav" id="rightSidenav">
+                <a href="javascript:void(0)" class="closebtn" onclick="closeNav()">x</a>
+                <div class="accordion" id="accordionExample">
+                    <div class="menuItems mt-3">
+                     
+                            <div class="menu-header" id="headingOne">
+                                <a data-toggle="collapse" data-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">Admin</a>
+                            </div>
+                            <div id="collapseOne" class="collapse show" aria-labelledby="headingOne" data-parent="#accordionExample">
+                            <a href="/admin/costcenters" class="topnav-item" onclick="closeNav()"> Cost Centers Management</a>
+                            <a href="/admin/plantapprovers" class="topnav-item" onclick="closeNav()">Approvers Management</a>
+                              
+                            </div>
+                     
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+   
+        
+}
+
+ 

@@ -1,0 +1,11 @@
+:root {
+  --primary: #0039C1;
+  --secondary: #666666;
+  --dark: #111;
+  --light: #F0F6F8;
+  --white: #fff;
+  --ff-ss: 'univia-pro', sans-serif;
+  --ff-bdy: 'Roboto', sans-serif;
+  --reading: 78ch;
+  --fs-base: 1rem;
+}

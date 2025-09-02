@@ -1,0 +1,193 @@
+/* 强制表头和内容对齐的全局解决方案 */
+.e-grid .e-headercell,
+.e-grid .e-rowcell {
+    padding-left: 6px !important;
+    padding-right: 6px !important;
+}
+
+.e-grid .e-headercell:first-child,
+.e-grid .e-rowcell:first-child {
+    padding-left: 6px !important;
+}
+
+.e-grid .e-headercell:last-child,
+.e-grid .e-rowcell:last-child {
+    padding-right: 6px !important;
+}
+
+/* Mobile responsive styles for SfGrid - Reduce row spacing */
+@media screen and (max-width: 767px) {
+    /* 确保所有网格在手机模式下具有一致的样式 */
+    .e-grid {
+        font-size: 0.85rem !important;
+        border: none !important;
+        box-shadow: none !important;
+    }
+    
+    /* 减少网格之间的间距 */
+    .form-group .e-grid {
+        margin-bottom: 0 !important;
+    }
+    
+    /* 减少行高和内边距 - 即使出现滚动条也保持一致的行高 */
+    .e-grid .e-row {
+        height: 24px !important;
+        min-height: 24px !important;
+        max-height: 24px !important;
+        border-bottom: none !important;
+        overflow: hidden !important;
+    }
+    
+    /* 强制滚动内容行高一致 */
+    .e-grid .e-content {
+        overflow-x: auto !important;
+    }
+    
+    /* 确保滚动区域行高一致 */
+    .e-grid .e-gridcontent {
+        overflow-x: auto !important;
+        overflow-y: hidden !important;
+    }
+    
+    /* 减少单元格内边距并确保文本不换行 */
+    .e-grid .e-rowcell {
+        padding: 0px 6px !important;
+        line-height: 24px !important;
+        height: 24px !important;
+        max-height: 24px !important;
+        border-bottom: 1px solid rgba(0,0,0,0.08) !important;
+      /*  white-space: nowrap !important;*/
+        overflow: hidden !important;
+        text-overflow: ellipsis !important;
+    }
+    
+    /* 调整表头高度和间距，确保与行高一致 */
+    .e-grid .e-headercell {
+        padding: 0px 6px !important;
+        height: 28px !important;
+        min-height: 28px !important;
+        max-height: 28px !important;
+       /* white-space: nowrap !important;*/
+        overflow: hidden !important;
+        text-overflow: ellipsis !important;
+        border-bottom: 1px solid rgba(0,0,0,0.12) !important;
+    }
+    
+    /* Reduce space between header and content */
+    .e-grid .e-gridheader {
+        border-bottom: none !important;
+        margin-bottom: 0 !important;
+        padding-bottom: 0 !important;
+    }
+    
+    .e-grid .e-gridcontent {
+        margin-top: 0 !important;
+        padding-top: 0 !important;
+    }
+    
+    /* 统一网格字体和外观 */
+    .e-grid {
+        font-size: 0.85rem !important;
+    }
+    
+    /* 确保所有网格标题样式一致 */
+    .e-grid .e-headertext {
+        font-size: 0.9rem !important;
+        font-weight: 500 !important;
+       /* white-space: nowrap !important;*/
+        overflow: hidden !important;
+        text-overflow: ellipsis !important;
+    }
+    
+    /* 统一网格内链接样式 */
+    .e-grid a {
+        color: #007bff !important;
+        text-decoration: none !important;
+        font-weight: normal !important;
+    }
+    
+    /* 统一网格内图标样式 */
+    .e-grid .material-icons {
+        font-size: 16px !important;
+        vertical-align: middle !important;
+    }
+    
+    /* Reduce padding in grid container */
+    .e-grid .e-content {
+        padding: 0 !important;
+    }
+    
+    /* 减少网格组件之间的间距 */
+    .e-grid .e-gridcontent,
+    .e-grid .e-gridheader,
+    .e-grid .e-gridpager {
+        margin: 0 !important;
+    }
+    
+    /* 处理水平滚动条的特殊情况 */
+    .e-grid .e-content.e-scroller {
+        height: auto !important;
+        overflow-y: hidden !important;
+    }
+    
+    /* 确保滚动容器与表格宽度一致 */
+    .e-grid .e-content,
+    .e-grid .e-gridheader {
+        width: 100% !important;
+        overflow-x: auto !important;
+    }
+    
+    /* 确保表格行对齐，解决滚动问题 */
+    .e-grid table {
+        table-layout: fixed !important;
+        width: 100% !important;
+    }
+    
+    /* 确保表头和内容列宽度一致 */
+    .e-grid .e-headercell,
+    .e-grid .e-rowcell {
+        box-sizing: border-box !important;
+        width: auto !important;
+        position: relative !important;
+    }
+    
+    /* 强制同步列宽 */
+    .e-grid colgroup col {
+        width: auto !important;
+    }
+    
+    /* 确保表格内容不会导致列宽不一致 */
+    .e-grid .e-rowcell > *,
+    .e-grid .e-headercell > * {
+        max-width: 100% !important;
+        overflow: hidden !important;
+        text-overflow: ellipsis !important;
+    }
+    
+    /* 修复表头和内容对齐问题 */
+    .e-grid .e-gridheader table,
+    .e-grid .e-gridcontent table {
+        width: 100% !important;
+        min-width: 100% !important;
+        table-layout: fixed !important;
+    }
+    
+    /* 强制表头和内容对齐 - 关键解决方案 */
+    .e-grid .e-gridheader .e-columnheader,
+    .e-grid .e-gridcontent .e-content {
+        width: 100% !important;
+    }
+    
+    /* 确保滚动时表头和内容同步滚动 */
+    .e-grid .e-gridheader {
+        position: sticky !important;
+        top: 0 !important;
+        z-index: 1 !important;
+    }
+    
+    /* 确保滚动条不会影响行高 */
+    .e-grid .e-table {
+        border-spacing: 0 !important;
+        border-collapse: collapse !important;
+    }
+}

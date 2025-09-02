@@ -1,0 +1,20 @@
+@charset "utf-8";
+/* CSS Document */
+
+.e-dialog .e-dlg-header-content .e-btn.e-dlg-closeicon-btn{
+    border:0px;
+}
+.e-dialog .e-dlg-header-content .e-btn.e-dlg-closeicon-btn:hover {
+    background-color: transparent !important;
+}
+.e-dialog .e-dlg-header{
+    font-size:24px;
+}
+.e-pager .e-currentitem, .e-pager .e-currentitem:hover {
+    background-color: #0039C1 !important;
+    color: #fff !important;
+    opacity: 1;
+}
+.e-pager div.e-icons.e-pager-default {
+    color: #0039C1;
+}

@@ -1,0 +1,47 @@
+@if (isLoaded)
+{
+    @if (EmployeeRecordExceptionMessage != string.Empty)
+    {
+        <LayoutView Layout="@typeof(MainLayout)">
+            <div class="alert alert-warning mt-4" role="alert">
+                <h4 class="alert-heading">User Account Issue</h4>
+                <p>
+                    <strong>Sorry, your account could not be identified in our employee database.</strong>
+                </p>
+                <p>
+                    <strong>Error details:</strong> @EmployeeRecordExceptionMessage
+                </p>
+                <hr>
+                <p class="mb-0">
+                    <strong>Please try the following:</strong>
+                </p>
+                <ol>
+                    <li>Ensure you are using your <strong>andrew.com</strong> email address for authentication</li>
+                    <li>If you've recently joined the company, your employee record may not be updated in our system yet</li>
+                    <li>If the problem persists, please contact the IT Web Team:</li>
+                </ol>
+                <p>
+                    <a href="mailto:Lily.tang@andrew.com" class="alert-link">Lily Tang</a> or 
+                    <a href="mailto:gregg.gorczowski@andrew.com" class="alert-link">Gregg Gorczowski</a>
+                </p>
+            </div>
+        </LayoutView>
+    }
+    else
+    {
+        <CascadingValue Value="@this">
+            <CascadingValue Value="@AppUser">
+                <CascadingValue Value="@AppSettings">
+                    @ChildContent
+                </CascadingValue>
+            </CascadingValue>
+        </CascadingValue>
+       
+    }
+}
+else
+{
+    <br />
+
+    <div class="spinner-border" role="status"></div>
+}

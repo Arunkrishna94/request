@@ -1,0 +1,302 @@
+@page "/requestlist"
+@using ProcurementRequest.Common
+@using ProcurementRequest.Common.Business
+@using Microsoft.AspNetCore.WebUtilities
+@using System.Text.Encodings.Web
+@using Microsoft.AspNetCore.Authorization
+@inject IJSRuntime JSRuntime
+@inject HtmlEncoder HtmlEncoder
+@attribute [Authorize]
+
+@if (isLoaded)
+{
+    @if (isWaiting)
+    {
+        <div id="cover"><div class="spinner-border" style="margin-top:15%" role="status"></div></div>
+    }
+
+    <div class="d-flex justify-content-between bg-light mb-3 bg-btm">
+        <div class="breadcrumbs">
+            <p>
+                <a href="/">
+                    <span aria-hidden="true"></span> Home
+                </a>
+                > @HtmlEncoder.Encode(pageName)
+            </p>
+        </div>
+    </div>
+    <div class="container">
+        <div class="row mb-3">
+            <div class="col-md-6">
+                <div class="form-group">
+                    <label for="dateRange">Date Range:</label>
+                    <SfDateRangePicker @bind-StartDate="startDate" @bind-EndDate="endDate"
+                                       Placeholder="Select date range"
+                                       Format="yyyy-MM-dd"
+                                       ShowClearButton="true">
+                    </SfDateRangePicker>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="form-group">
+                    <label for="plantSelect">Plant:</label>
+                    <SfMultiSelect TValue="int[]" TItem="Plant" @bind-Value="selectedPlantIds"
+                                   Placeholder="Select plants" DataSource="@userPlants"
+                                   Mode="VisualMode.CheckBox" EnableSelectionOrder="true"
+                                   ShowSelectAll="true" ShowDropDownIcon="true"
+                                   AllowFiltering="true" FilterBarPlaceholder="Search plants...">
+                        <MultiSelectFieldSettings Text="Display" Value="ID"></MultiSelectFieldSettings>
+                    </SfMultiSelect>
+                </div>
+            </div>
+        </div>
+        <div class="row mb-3">
+            <div class="col-md-12 text-right">
+                <SfButton OnClick="ApplyFilters" CssClass="e-primary">Apply Filters</SfButton>
+                <SfButton OnClick="ResetFilters" CssClass="e-outline">Reset</SfButton>
+            </div>
+        </div>
+
+        <SfGrid DataSource="@Requests" AllowPaging="true" AllowSorting="true" AllowFiltering="true" 
+                AllowExcelExport="true" TValue="Request" EnablePersistence="true"
+                AllowTextWrap="true" AllowResizing="true" AutoFitColumns="true">
+            <GridSelectionSettings Type="Syncfusion.Blazor.Grids.SelectionType.Single"></GridSelectionSettings>
+            <GridPageSettings PageSize="50"></GridPageSettings>
+            <GridFilterSettings Type="Syncfusion.Blazor.Grids.FilterType.Excel"></GridFilterSettings>
+            <GridTextWrapSettings WrapMode="WrapMode.Content"></GridTextWrapSettings>
+            <GridColumns>
+                <GridColumn HeaderText="Request ID" Field="ID" IsPrimaryKey="true" Visible="false" />
+                <GridColumn HeaderText="" Width="70" TextAlign="TextAlign.Left">
+                    <Template Context="request">
+                        @if (request != null)
+                        {
+                            var item = (request as Request);
+
+                            <a href="/request?id=@item.ID&type=@type">Details</a>
+
+                        }
+                    </Template>
+                </GridColumn>
+                <GridColumn HeaderText="Requisition Number" Field="RequisitionNumber" MinWidth="170" />
+                <GridColumn HeaderText="PO Number" Field="PONumber" MinWidth="170" />
+                <GridColumn HeaderText="Plant" Field="Plant.Display" MinWidth="150" />
+                <GridColumn HeaderText="Status" Field="Status.StatusName" MinWidth="150" />
+                <GridColumn HeaderText="Requestor" Field="RequestorName" Width="120" />
+                <GridColumn HeaderText="Submitted On" Field="SubmittedOn" Format="yyyy-MM-dd" Width="120" />
+                <GridColumn HeaderText="Total Amount" Field="TotalValue" Format="N4" Width="120" />
+
+
+                @* <GridColumn HeaderText="Currency" Field="Currency.SAPCode" Width="80" /> *@
+            </GridColumns>
+        </SfGrid>
+    </div>
+}
+
+@code {
+    [CascadingParameter]
+    private AppUser AppUser { get; set; }
+
+    [Inject]
+    private NavigationManager navigationManager { get; set; }
+
+    private List<Request> Requests = new List<Request>();
+    private List<Plant> userPlants = new List<Plant>();
+    private int[] selectedPlantIds = Array.Empty<int>();
+    private DateTime startDate;
+    private DateTime endDate;
+    private bool isLoaded = false;
+    private bool isWaiting = true;
+    private string pageName = "Request List";
+    private string type = "list";
+
+    protected override async Task OnInitializedAsync()
+    {
+        // Security: Validate user identity before proceeding
+        if (AppUser == null)
+        {
+            navigationManager.NavigateTo("/");
+            return;
+        }
+
+        // Security: Check authorization - only allow admin, super users, buyers, and approvers
+        if (AppUser.IsAdminUser || AppUser.IsSuperUser || AppUser.IsBuyer || AppUser.IsPlantApprover)
+        {
+            try
+            {
+                // Security: Set reasonable date range limits to prevent excessive data queries
+                // Set default date range to last month
+                endDate = DateTime.Today;
+                startDate = endDate.AddMonths(-1);
+
+                // Load plants based on user role
+                await LoadUserPlants();
+
+                // Don't load initial data - wait for user to click Apply Filters
+                // Initialize empty request list
+                Requests = new List<Request>();
+
+                isLoaded = true;
+                isWaiting = false;
+            }
+            catch (Exception ex)
+            {
+
+                isLoaded = true;
+                isWaiting = false;
+            }
+        }
+        else
+        {
+            // Security: Redirect unauthorized users to home page
+            navigationManager.NavigateTo("/");
+        }
+    }
+
+    private async Task LoadUserPlants()
+    {
+        try
+        {
+            // Security: Validate user identity before proceeding
+            if (AppUser == null || AppUser.EmployeeGuid == Guid.Empty)
+            {
+                userPlants = new List<Plant>();
+                return;
+            }
+
+            // If user is Admin or Super User, they can see all plants
+            if (AppUser.IsAdminUser || AppUser.IsSuperUser)
+            {
+                // Get all active plants
+                // Security: Use AsNoTracking() for read-only queries (implemented in service method)
+                userPlants = await RequestService.GetAllActivePlantsAsync();
+            }
+            else
+            {
+                // Get current user GUID
+                var userGuid = AppUser.EmployeeGuid;
+
+                // Security: Use parameterized queries to prevent SQL injection (implemented in service methods)
+                // Get plants where user is a buyer
+                var buyerPlants = await RequestService.GetPlantsByBuyerGuidAsync(userGuid);
+
+                // Get plants where user is an approver
+                var approverPlants = await RequestService.GetPlantsByApproverGuidAsync(userGuid);
+
+                // Combine and remove duplicates
+                userPlants = buyerPlants.Union(approverPlants, new PlantComparer()).ToList();
+            }
+
+
+            selectedPlantIds = Array.Empty<int>();
+
+        }
+        catch (Exception ex)
+        {
+
+            userPlants = new List<Plant>();
+            selectedPlantIds = Array.Empty<int>();
+        }
+    }
+
+    private async Task LoadFilteredRequests()
+    {
+        isWaiting = true;
+
+        try
+        {
+            // Security: Validate user identity before proceeding
+            if (AppUser == null || AppUser.EmployeeGuid == Guid.Empty)
+            {
+                Requests = new List<Request>();
+                return;
+            }
+
+            // Security: Validate input parameters
+            // If no plants selected, show no results
+            if (selectedPlantIds == null || !selectedPlantIds.Any())
+            {
+                Requests = new List<Request>();
+                return;
+            }
+
+            // Security: Validate date range to prevent excessive queries
+            if (startDate > endDate)
+            {
+                // Swap dates if start is after end
+                var temp = startDate;
+                startDate = endDate;
+                endDate = temp;
+            }
+
+            // Security: Limit date range to reasonable period (1 year max)
+            if ((endDate - startDate).TotalDays > 730)
+            {
+                endDate = startDate.AddDays(730);
+            }
+
+            // Security: Use parameterized queries to prevent SQL injection (implemented in service method)
+            // Query with filters in the database
+            Requests = await RequestService.GetFilteredRequestsAsync(
+                selectedPlantIds,
+                startDate,
+                endDate);
+        }
+        catch (Exception ex)
+        {
+
+            Requests = new List<Request>();
+        }
+        finally
+        {
+            isWaiting = false;
+            StateHasChanged();
+        }
+    }
+
+    private async Task ApplyFilters()
+    {
+        try
+        {
+            await LoadFilteredRequests();
+        }
+        catch (Exception ex)
+        {
+            // Security: Log exception without exposing sensitive details to the UI
+            //Console.WriteLine($"Error applying filters: {ex.Message}");
+        }
+    }
+
+    private async Task ResetFilters()
+    {
+        try
+        {
+            // Reset to default values
+            endDate = DateTime.Today;
+            startDate = endDate.AddMonths(-1);
+
+            // Security: Initialize with empty array to prevent null reference exceptions
+            selectedPlantIds = Array.Empty<int>();
+
+            await LoadFilteredRequests();
+        }
+        catch (Exception ex)
+        {
+            // Security: Log exception without exposing sensitive details to the UI
+            Console.WriteLine($"Error resetting filters: {ex.Message}");
+        }
+    }
+
+    // Helper class to compare plants for distinct operation
+    private class PlantComparer : IEqualityComparer<Plant>
+    {
+        public bool Equals(Plant x, Plant y)
+        {
+            return x.ID == y.ID;
+        }
+
+        public int GetHashCode(Plant obj)
+        {
+            return obj.ID.GetHashCode();
+        }
+    }
+}

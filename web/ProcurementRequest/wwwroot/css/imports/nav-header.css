@@ -1,0 +1,315 @@
+@charset "utf-8";
+/* CSS Document */
+/* end Basic styling */
+.AppName {
+    font-family: var(--ff-ss);
+    color: #222;
+    border-left: 0px;
+    margin-left: .2rem;
+    padding: 0;
+    font-weight: 600;
+    font-size: 1.2rem;
+}
+
+.cmsp-logo {
+    width: 15rem;
+    min-width: 10.875rem;
+    border-right: 1px dotted #111;
+    padding-right: 1.5rem;
+}
+
+.username {
+    padding: 1.2rem 1.2rem 0 0;
+    line-height: 14px;
+}
+/*.nav-link {
+    color: #000;
+}
+.nav-link:hover {
+    color: var(--primary);
+}*/
+
+/* NAV within the header ---------------------------- */
+.navbar {
+    border-bottom: 1px solid #ccc;
+}
+
+.nav-link {
+    padding: 0;
+}
+
+.nav-link {
+    font-size: 1.3rem;
+    font-weight: 600;
+    padding: .9rem 1.2rem;
+    color: var(--dark);
+}
+
+.navbar-nav .dropdown-menu {
+    right: 0;
+    left: auto !important;
+    top: 52px;
+}
+/*.navbar-light .navbar-nav .nav-link {
+    color: #000 !important;
+}*/
+.navbar-light .navbar-nav .nav-link {
+    color: #0039C1;
+}
+
+    .navbar-light .navbar-nav .nav-link:hover {
+        color: var(--primary);
+    }
+
+.dropdown-menu {
+    top: .9rem;
+    border: 1px solid #efefef;
+    box-shadow: 0px 2px 6px 3px rgba(84, 84, 84, 0.20);
+    -webkit-box-shadow: 0px 2px 6px 3px rgba(84, 84, 84, 0.20);
+    -moz-box-shadow: 0px 2px 6px 3px rgba(84, 84, 84, 0.20);
+    border-radius: 0px;
+}
+
+    .dropdown-menu a {
+        border-bottom: 1px dotted #222;
+        padding-top: .6rem;
+        padding-bottom: .8rem;
+    }
+
+        .dropdown-menu a:last-child {
+            border-bottom: 0;
+            padding-bottom: .6rem;
+        }
+
+.dropdown-item {
+    font-weight: 500;
+    font-size: 1.1rem;
+    padding: .25rem 1rem;
+    color: #444;
+}
+
+    .dropdown-item:focus, .dropdown-item:hover {
+        color: var(--primary);
+        background-color: #f7f7f7;
+    }
+
+/* Mobile hamburger icon replacement fof Btstrp icon */
+.navbar-toggler > .cross {
+    display: inline;
+    font-size: 30px;
+    font-weight: bold;
+    color: #000000;
+    outline: none;
+    line-height: 20px;
+}
+
+.navbar-toggler.collapsed > .cross, .navbar-toggler:not(.collapsed) > .navbar-toggler-icon {
+    display: none;
+}
+
+.navbar-light .navbar-toggler-icon {
+    background-image: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADEAAAArCAYAAADR0WDhAAAABHNCSVQICAgIfAhkiAAAAJBJREFUaEPtmUsKACEUw573P/R8rmCzqBJhlq9oUlCYNTPP9x29loco8aeJEhGjiSYTLXvZ3sdfp+OXh2hRqAlNgASsEwgzitJEhA8c9gEIwoyiNBHhA4c1AcKMoq4xEVFoGPbGbrDw70ETmgAJWCcQZhSliQgfOHyNCf/Zga3YjrrmFWudtjsADlonEGYU9QLcuxUXgcMNbgAAAABJRU5ErkJggg==");
+    outline: none;
+    cursor: pointer;
+}
+
+.navbar-light .navbar-toggler {
+    border: 0px;
+}
+
+.navbar-toggler:not(:disabled):not(.disabled) {
+    outline: none;
+}
+
+@media (max-width: 1020px) {
+    .navbar-brand {
+        padding-bottom: .8rem;
+    }
+
+    .navbar-nav .nav-item {
+        padding: 0px 15px;
+        list-style: none;
+    }
+}
+/*********mobile navigation******/
+@media (max-width: 992px) {
+    .AppStatus {
+        display: none;
+    }
+
+    .username {
+        padding-left: 15px;
+    }
+
+    .navbar-nav {
+        border-top: 1px dotted #ccc;
+        background-color: #f7f7f7;
+        width: 80%;
+        float: left;
+        /*min-height:100vh;*/
+    }
+
+    .navbar-toggler {
+        position: absolute;
+        right: 0px;
+    }
+
+    .navbar-collapse {
+        position: absolute;
+        top: 90px;
+        left: 0;
+        padding-bottom: 15px;
+        width: 75%;
+        height: 100%;
+        background-color: #FFFFFF;
+    }
+
+        .navbar-collapse.collapsing {
+            left: -75%;
+            transition: height 0s ease;
+        }
+
+        .navbar-collapse.show {
+            left: 0;
+            transition: left 300ms ease-in-out;
+            z-index: 100;
+            width: 100%;
+            background-color: rgba(0,0,0, .6);
+            height: auto;
+        }
+
+    .navbar-nav .dropdown-menu {
+        position: relative;
+        float: none;
+        top: 0px;
+    }
+
+    .nav-item .dropdown-menu {
+        background-color: transparent;
+        border: 0px;
+        box-shadow: none;
+        transition: 2s;
+    }
+
+        .nav-item .dropdown-menu a {
+            border-bottom: none;
+        }
+
+    .navbar-toggler.collapsed ~ .navbar-collapse {
+        transition: left 500ms ease-in-out;
+    }
+}
+
+@media (max-width: 440px) {
+    .cmsp-logo {
+        width: 11rem;
+    }
+
+    .AppName {
+        margin-bottom: 10px;
+        margin-top: 5px;
+        font-size: 1rem;
+        display: block;
+        margin-left: 0px;
+    }
+
+    .navbar-collapse {
+        top: 114px;
+    }
+
+    .navbar-toggler {
+        font-size: 1rem;
+    }
+
+    .navbar-toggler {
+        top: 18px;
+        outline: none;
+    }
+}
+/*********end mobile navigation******/
+
+.usermenuPhoto {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 1px #333333 solid;
+    margin: 10px;
+}
+
+.topnavMenu {
+    margin: 15px 10px;
+    cursor: pointer;
+}
+
+    .topnavMenu .material-icons {
+        vertical-align: bottom;
+    }
+
+.toprightNav {
+    height: auto;
+    width: 0;
+    position: fixed;
+    z-index: 99999;
+    top: 0;
+    right: 0;
+    background-color: var(--white);
+    overflow-x: hidden;
+    transition: 0.5s;
+    padding-top: 40px;
+    -webkit-box-shadow: 0px 0px 10px 0px rgb(160 160 160);
+    -moz-box-shadow: 0px 0px 10px 0px rgb(160 160 160);
+    box-shadow: 0px 0px 10px 0px rgb(160 160 160);
+    border-bottom: 6px solid var(--primary);
+}
+
+    .toprightNav a {
+        padding: 8px 8px 8px 20px;
+        text-decoration: none;
+        font-size: 16px;
+        color: var(--dark);
+        display: block;
+        transition: 0.3s;
+        font-family: var(--ff-ss);
+        border: 1px solid transparent;
+    }
+
+    .toprightNav .closebtn {
+        position: absolute;
+        top: 5px;
+        right: 10px;
+        font-size: 32px;
+        margin-left: 50px;
+        color: var(--dark);
+    }
+
+.multilevel-menu {
+    background-color: var(--white);
+}
+
+.menu-header a, .menu-header a:hover {
+    background-color: rgba(0,0,0,.03);
+    font-weight: bold;
+    font-size: 16px;
+    color: var(--dark);
+}
+
+.topnav-item {
+    padding-left: 35px !important;
+}
+
+    .topnav-item:hover, .navMenu li a:hover {
+        background-color: var(--light);
+        color: var(--primary);
+        border-top: 1px #cccccc dashed;
+        border-bottom: 1px #cccccc dashed;
+    }
+
+.navMenu li a {
+    display: block;
+    font-size: 16px;
+    color: var(--dark);
+    text-decoration: none;
+    padding: 10px 0px;
+    border-top: 1px transparent dashed;
+    border-bottom: 1px transparent dashed;
+}

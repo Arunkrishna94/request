@@ -1,0 +1,677 @@
+/* ========================= Chatbot Blue Theme ============================= */
+.popup-box{
+    z-index: 16777000;
+    /*max-width: 370px;
+    min-width: 240px;*/
+    /*width: calc(100% - 10px);*/
+    width: 370px;
+    max-height: 546px;
+    min-height: 300px;
+    /*height: calc(100% - 5px);*/
+    box-shadow: 0 0 5px 0 #CCCCCC;
+    background-color: #ffffff;
+    border: 1px solid #CCCCCC;
+    bottom: 70px;
+    display: none;
+    position: fixed;
+    display: inline-table;
+    right: 15px;
+    font-family: 'Istok Web', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    
+}
+
+.popup-intro-box {
+    padding: 55px;
+    text-align: center;
+    z-index: 16777000;
+    max-width: 370px;
+    min-width: 240px;
+    width: calc(100% - 10px);
+    max-height: 546px;
+    min-height: 300px;
+    height: calc(100% - 5px);
+    top: 90px;
+    box-shadow: 0 0 5px 0 #CCCCCC;
+    background-color: #00ADEF;
+    border: 1px solid #CCCCCC;
+    margin-top: 0;
+    margin-bottom: 0;
+    position: absolute;
+    right: 15px;
+    font-family: 'Istok Web', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+.popup-intro-box .intro-content,
+.popup-intro-box-black .intro-content{
+    color: #FFFFFF;
+    padding: 10px 0 80px 0;
+    font-size: 1.1rem;
+    font-weight: lighter;
+}
+
+.popup-intro-box .btn-default,
+.popup-intro-box-black .btn-default{
+    color: #343635;
+    font-size: 1.1em;
+    background-color: #FFFFFF;
+    background-image: none;
+    padding: 12px 40px;
+}
+.popup-intro-box .intro-text,
+.popup-intro-box-black .intro-text{
+    color: #FFFFFF;
+    padding: 30px 0 5px 0;
+    font-size: 1.5rem;
+}
+.round.hollow {
+    margin: 40px 0 0;
+    bottom: 0px;
+    background-color: #ffffff;
+    position: fixed;
+    right: 0px;
+}
+.round.hollow img{
+    width:55px;
+}
+.round.hollow a {
+    background: #fff;
+    position: absolute;
+    bottom: 10px;
+    right: 20px;
+}
+.round.hollow a:hover {
+    background: #fff;
+    position: absolute;
+    bottom: 10px;
+    right: 20px;
+    border-radius: 50px;
+    width: 55px;
+    box-shadow: 0px 0px 10px #858585;
+}
+.speech-bubble {
+    position: absolute;
+    bottom: 22px;
+    right: 92px;
+    background: #00ADEF;
+    border-radius: 1.3em;
+    width: 250px;
+    padding: 11px;
+    height: 45px;
+    color: #ffffff;
+}
+
+.speech-bubble:after {
+    content: '';
+    position: absolute;
+    right: 0;
+    top: 50%;
+    width: 0;
+    height: 0;
+    border: 25px solid transparent;
+    border-left-color: #00ADEF;
+    border-right: 0;
+    border-bottom: 0;
+    margin-top: -7px;
+    margin-right: -12px;
+}
+/*.popup-box-on {
+    display: block !important;
+}*/
+.popup-box .popup-head {
+    font-family: 'Ubuntu', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background-color: #00ADEF;
+    clear: both;
+    color: #FFFFFF;
+    display: inline-table;
+    font-size: 17px;
+    padding: 10px;
+    width: 100%;
+    height: 84px;
+    border-bottom: 1px solid #CCCCCC !important;   
+}
+
+/*
+.tooltip-inner {
+  max-width: 200px;
+  padding: 3px 8px;
+  color: #fff;
+  text-align: center;
+  text-decoration: none;
+  background-color: #333333!important;
+  border-radius: 4px;
+}
+.tooltip.bottom .tooltip-arrow {
+  top: 0;
+  left: 50%;
+  margin-left: -5px;
+  border-width: 0 5px 5px;
+  border-bottom-color: #333333!important;
+}
+*/
+
+.popup-box .popup-head .popup-head-right {
+    margin: 11px 7px 0;
+}
+.popup-head-right img{
+    width: 25px;
+    margin: 10px 5px 10px 0;
+}
+
+.popup-head-right li{
+list-style: none;
+}
+
+.popup-head-right .dropdown-menu {
+    top: 80%;
+    left: -130px;
+    border-radius:0px;
+}
+.popup-box .popup-messages {
+}
+.popup-head-left img {
+    margin-right: 10px;
+    width: 25%;
+    float:left;
+}
+.popup-head-left p{
+    padding: 11px;
+    width: 250px;
+    font-size: 1.3rem;
+    font-weight: lighter;
+}
+/*
+.popup-head-left small {
+    display: list-item;
+    font-size: 13px;
+    line-height: 17px;
+    font-weight: 600;
+    color: #F0F6F8;
+    list-style: outside none none;
+    padding: 0 0 5px 45px;
+}
+*/
+.input_msg_write {
+	border-bottom: none;
+	border-image: none;
+	border-left: medium none;
+	border-right: medium none;
+	border-top: #ffffff 1px solid;
+	box-shadow: none;
+	height: 60px !important;
+	margin: 0;
+	padding: 10px !important;
+	width: 100% !important;
+	font-size: 13px!important;
+	color: #000000!important;
+	background: #f0f6f8;
+}
+
+.input_msg_write textarea {
+	resize: none;
+	background: none!important;
+	border: none!important;
+	color: #333333!important;
+	height: 40px;
+	width: 80%;
+}
+
+.popup-messages-footer .text-icon { 
+    position: absolute;
+    right: 40px;
+    width: 30px;
+    margin-top: 5px;
+    height: 30px;
+    opacity: 0.3;
+	background: none!important;
+	border: none;
+	filter: alpha(opacity=50);
+	color: #fff;
+	background-color: #00adef;
+	border-color: #00adef;
+
+}
+.popup-messages-footer > textarea::-webkit-input-placeholder {
+color: #cccccc;
+}
+
+.popup-messages-footer > textarea:-moz-placeholder { /* Firefox 18- */
+color: #cccccc;  
+}
+
+.popup-messages-footer > textarea::-moz-placeholder {  /* Firefox 19+ */
+color: #cccccc;  
+}
+
+.popup-messages-footer > textarea:-ms-input-placeholder {
+color: #cccccc;  
+}
+.popup-messages-footer .text-icon {
+    position: absolute;
+    right: 40px;
+    width: 40px;
+    margin-top: 5px;
+    height: 30px;
+        opacity: 0.3;
+    filter: alpha(opacity=50);
+}
+.popup-box .popup-messages {
+    background: #FFFFFF none repeat scroll 0 0;
+    height: calc(60vh - 50px);
+    overflow: auto;
+}
+.direct-chat-messages {
+    overflow: auto;
+    padding: 10px;
+    transform: translate(0px, 0px);
+    
+}
+
+
+.popup-head-right .btn-group {
+    display: inline-flex;
+	margin: 0 8px 0 0;
+	vertical-align: top !important;
+}
+.chat-header-button {
+    background: transparent none repeat scroll 0 0;
+    border: 1px solid #000;
+    border-radius: 50%;
+    font-size: 14px;
+    height: 30px;
+    width: 30px;
+}
+.popup-head-right .btn-group .dropdown-menu {
+    border: medium none;
+    min-width: 122px;
+	padding: 0;
+}
+.popup-head-right .btn-group .dropdown-menu li a {
+    font-size: 12px;
+    padding: 3px 10px;
+	color: #303030;
+}
+
+.popup-messages .chat-box-single-line {
+    border-bottom: 1px solid #a4c6b5;
+    height: 12px;
+    margin: 7px 0 20px;
+    position: relative;
+    text-align: center;
+}
+.popup-messages .direct-chat-messages {
+    height: auto;
+    margin: 10px;
+}
+.popup-messages .direct-chat-text {
+    background: #dfece7 none repeat scroll 0 0;
+    border: 1px solid #dfece7;
+    border-radius: 2px;
+    color: #1f2121;
+}
+
+.popup-messages .direct-chat-name {
+	font-size: 12px;
+	font-weight: lighter;
+	margin: 0 0 0px 49px !important;
+	color: #858585;
+}
+.popup-messages .direct-chat-info {
+    display: block;
+    font-size: 12px;
+    margin-bottom: 0;
+}
+.popup-messages  .big-round {
+    margin: -9px 0 0 !important;
+}
+.popup-messages  .direct-chat-img {
+    float: left;
+    margin: 0px;
+    width: 35px;
+    position: absolute;
+    display: block;
+}
+.direct-chat-reply-name {
+    color: #00ADEF;
+    font-size: 15px;
+    margin: 0 0 0 10px;
+    opacity: 0.9;
+}
+
+
+.popup-messages .direct-chat-text {
+    background: #f4f4f4 none repeat scroll 0 0;
+    border: 0px!important;
+    color: #333333;
+    font-size:13px;
+    margin-left: 51px;
+}
+
+.popup-messages .direct-chat-text a{
+    color: #00adef;
+}
+.popup-messages .direct-chat-text-user {
+    background: #00adef none repeat scroll 0 0;
+    border: 0px!important;
+    color: #FFFFFF;
+    font-size:13px;
+    margin-bottom: 20px;
+}
+
+.direct-chat-text, .direct-chat-text-user, .direct-chat-text-user-black {
+    margin: 5px 0 0 15px;
+    padding: 5px 10px;
+    position: relative;
+    clear: both;
+    float: left;
+    display: inline-block;
+}
+.popup-messages .buttons-container{
+        padding: 20px 0 25px 0;
+        text-align: center;
+        clear: both;
+  
+}
+
+.d-none {
+    display: none !important;
+}
+.chatbot-expand {
+    margin: 0 auto;
+    left: 0;
+    right: 0;
+}
+.resize-container {
+    width: 20px;
+    height: 100%;
+        position: absolute;
+    left: -10px;
+    top: 0;
+}
+.resize-container {
+    width: 20px;
+    height: 100%;
+    background-color: transparent;
+    position: absolute;
+    left: -10px;
+    top: 0;
+    cursor: pointer;
+}
+.nwgrip {
+/*    background: url(../img/resizer.png) no-repeat right center;*/
+    width: 20px;
+    background-size: 100%;
+    height: 100%;
+    background-color: transparent;
+    position: absolute;
+    left: -10px;
+    top: 0;
+    cursor: ew-resize;
+}
+/*#nwgrip {
+    left: -22px;
+    top: 0;
+}*/
+#negrip{
+     top: -5px;
+     right: -5px;
+}
+#swgrip{
+    bottom: -5px;
+    left: -5px;
+}
+#segrip{
+     bottom: -5px;
+    right:-5px;
+}
+#qnimate {
+	left: auto!important;
+    top: auto !important; 
+    height: auto !important;
+}
+.bot-animation {
+    transition: all .5s;
+}
+@media screen and (max-width: 600px) {
+  .reseize, .minimize-icon {
+    display: none !important;
+  }
+  .maximize {
+      display: inline-block !important;
+  }
+  .popup-box, .popup-intro-box, .popup-intro-box-black {
+      left: 0;
+      right: 0;
+      margin: 0 auto;
+  } 
+
+  .resize-container,.minimize-icon {
+      display: none;
+  }
+    #qnimate {
+	left: 5px !important;
+    width: 370px !important;
+    height: 586px !important;
+    }
+}
+.option-menu {    
+    position: absolute;
+    right: 25px;
+    z-index: 1000;
+    display: none;
+    float: left;
+    min-width: 160px;
+    padding: 5px 0;
+    margin: 2px 0 0;
+    list-style: none;
+    font-size: 14px;
+    background-color: #fff;
+    border: 1px solid #ccc;
+    border: 1px solid rgba(0,0,0,.15);
+    -webkit-box-shadow: 0 6px 12px rgba(0,0,0,.175);
+    box-shadow: 0 6px 12px rgba(0,0,0,.175);
+    background-clip: padding-box;
+}
+.option-menu>ul{
+   margin-left: -30px;
+    margin-right: 10px;
+    margin-bottom: 5px;
+}
+.option-menu>ul>li>a {
+    display: block;
+    padding: 3px 10px 3px 0px;
+    clear: both;
+    font-weight: 400;
+    line-height: 1.428571429;
+    color: #333;
+    white-space: nowrap;
+}
+.option-menu .divider {
+    height: 1px;
+    margin: 9px 0;
+    overflow: hidden;
+    background-color: #cccccc;
+}
+
+.minimize-deactivate {
+    pointer-events: none;
+    opacity: .5;
+}
+
+.pt-35{
+        padding-top: 35px!important;
+}
+
+.download-btn{
+    padding-top: 30px;
+    text-align: center;
+}
+
+/* ========================= Chatbot Black Theme ============================= */
+.header-black {
+    background: #000;
+	padding: 26px 24px 14px 24px;
+	clear: both;
+}
+
+.speech-bubble-black {
+    position: absolute;
+    bottom:22px;
+    right: 92px;
+    background: #000000;
+    border-radius: 1.3em;
+    width: 250px;
+    padding: 11px;
+    height: 45px;
+    color: #ffffff;
+}
+
+.speech-bubble-black:after {
+    content: '';
+    position: absolute;
+    right: 0;
+    top: 50%;
+    width: 0;
+    height: 0;
+    border: 25px solid transparent;
+    border-left-color: #000000;
+    border-right: 0;
+    border-bottom: 0;
+    margin-top: -7px;
+    margin-right: -12px;
+}
+.popup-intro-box-black {
+    padding: 55px;
+    text-align: center;
+    z-index: 16777000;
+    max-width: 370px;
+    min-width: 240px;
+    width: calc(100% - 10px);
+    max-height: 546px;
+    min-height: 300px;
+    height: calc(100% - 5px);
+    box-shadow: 0 0 5px 0 #CCCCCC;
+    background-color: #000;
+    border: 1px solid #CCCCCC;
+    bottom: 70px;
+    position: absolute;
+    display: inline-table;
+    right: 15px;
+    font-family: 'Istok Web', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+.popup-box .popup-head-black {
+    font-family: 'Ubuntu', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background-color: #000;
+    clear: both;
+    color: #FFFFFF;
+    display: inline-table;
+    font-size: 17px;
+    padding: 10px;
+    width: 100%;
+    height: 84px;
+    border-bottom: 1px solid #CCCCCC !important;   
+}
+.popup-messages .direct-chat-text-user-black {
+    background: #000000 none repeat scroll 0 0;
+    border: 0px!important;
+    color: #FFFFFF;
+    font-size:13px;
+    margin-bottom: 20px;
+}
+
+.popup-messages .direct-chat-text a.orange-link{
+    color:#FF8000!important;
+}
+.input_msg_write_blank {
+	border-bottom: none;
+	border-image: none;
+	border-left: medium none;
+	border-right: medium none;
+	border-top: #cccccc 1px solid;
+	box-shadow: none;
+	height: 60px !important;
+	margin: 0;
+	padding: 10px !important;
+	width: 100% !important;
+	font-size: 13px!important;
+	color: #000000!important;
+	background: #ffffff;
+}
+
+.input_msg_write_blank textarea {
+	resize: none;
+	background: none!important;
+	border: none!important;
+	color: #333333!important;
+	height: 40px;
+	width: 80%;
+}
+.modalDialogNew {
+    position: absolute;
+    display: inline-flex;
+    font-family: 'Ubuntu', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    top: 0;
+    bottom: 0;
+    width: 100%;
+    background: rgba(0, 0, 0, 0.8);
+    z-index: 99999;
+    opacity:0;
+    -webkit-transition: opacity 400ms ease-in;
+    -moz-transition: opacity 400ms ease-in;
+    transition: opacity 400ms ease-in;
+    pointer-events: none;
+}
+.modalDialogNew:target {
+    opacity:1;
+    pointer-events: auto;
+}
+.modalDialogNew > div {
+    top:40%;
+    width: 310px;
+    position: relative;
+    display: table;
+    margin:0 auto;
+    border-radius: 0px;
+    background: #fff;
+    background: -moz-linear-gradient(#fff, #fff);
+    background: -webkit-linear-gradient(#fff, #fff);
+    background: -o-linear-gradient(#fff, #fff);
+}
+.close {
+    color: #858585;
+    position: absolute;
+    top: 6px;
+    right: 6px;
+    width: 20px;
+    height: 20px;
+    line-height: 25px;
+    text-align: center;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 16px;
+    opacity: 0.6;
+}
+.close:hover {
+     color: #333333;
+}
+.modalDialogNew .modal-footer {
+  border-top: none;
+  padding: 0;
+}
+
+.modalDialogNew .modal-footer .btn-group .btn-danger {
+    border-left: 0;
+    border-right:1px solid #cccccc;
+    border-bottom: 1px solid transparent;
+}
+
+.modalDialogNew .modal-footer .btn-group .btn-success {
+    border-right: 0;
+    border-left: 0;
+    border-bottom: 1px solid transparent;
+}
+.modalDialogNew p{
+    font-size:14px;
+    color:#333333;
+    margin:auto;
+    padding: 35px 20px 30px 20px;
+}

@@ -1,0 +1,161 @@
+@page "/myrequests"
+@using ProcurementRequest.Common
+@using ProcurementRequest.Common.Business
+@using Microsoft.AspNetCore.WebUtilities;
+@inject IJSRuntime JSRuntime
+
+@if (isLoaded)
+{
+    @if (isWaiting)
+    {
+        <div id="cover"><div class="spinner-border" style="margin-top:15%" role="status"></div></div>
+    }
+
+    <div class="d-flex justify-content-between bg-light mb-3 bg-btm">
+        <div class="breadcrumbs">
+            <p>
+                <a href="/">
+                    <span  aria-hidden="true"></span> Home
+                </a>
+                > @pageName
+            </p>
+        </div>
+    </div>
+    <div class="container">
+  
+
+        <SfGrid DataSource="@Requests" AllowPaging="true" AllowSorting="true" AllowFiltering="true" AllowExcelExport="true" TValue="Request" EnablePersistence="true" AllowTextWrap="true" AllowResizing="true" AutoFitColumns="true"  >
+           
+            <GridPageSettings PageSize="50"></GridPageSettings>
+            <GridFilterSettings Type="Syncfusion.Blazor.Grids.FilterType.Excel"  ></GridFilterSettings>
+            <GridSelectionSettings Type="Syncfusion.Blazor.Grids.SelectionType.Single"></GridSelectionSettings>
+            <GridTextWrapSettings WrapMode="WrapMode.Content"></GridTextWrapSettings>
+            <GridColumns>
+                <GridColumn HeaderText="Request ID" Field="ID" IsPrimaryKey="true" Visible="false"/>
+                <GridColumn HeaderText="" Width="70" TextAlign="TextAlign.Left">
+                    <Template Context="request">
+                        @if (request != null)
+                        {
+                            var item = (request as Request);
+                            <a href="/request?id=@item.ID&type=@type">Details</a>
+                        }
+                    </Template>
+                </GridColumn>
+                <GridColumn HeaderText="Requisition Number" Field="RequisitionNumber" MinWidth="170" />
+                <GridColumn HeaderText="Plant" Field="Plant.Display" MinWidth="150">
+                </GridColumn>
+               @*  <GridColumn HeaderText="Vendor" Field="Vendor.Display" Width="200">
+                </GridColumn> *@
+                <GridColumn HeaderText="Status" Field="Status.StatusName" MinWidth="200" />
+                <GridColumn HeaderText="Requestor" Field="RequestorName" Width="120" />
+               
+                @if(type=="pending")
+                {
+                    <GridColumn HeaderText="Submitted On" Field="SubmittedOn" Format="d" Width="120" />
+                }
+                else
+                {
+                       <GridColumn HeaderText="Created On" Field="CreatedOn" Format="d" Width="130" />
+                }
+
+               
+            </GridColumns>
+        </SfGrid>
+    </div>
+
+}
+else
+{
+    <br />
+    <div class="spinner-border" role="status"></div>
+}
+
+
+
+
+@code {
+    [CascadingParameter]
+    private AppUser AppUser { get; set; }
+    [Inject]
+    private NavigationManager navigationManager { get; set; }
+
+    private List<Request> Requests = new List<Request>();
+    private bool isLoaded = false;
+    private bool isWaiting = true;
+    private string pageName = "My Requisitions";
+    
+    private string type = "";
+    protected override async Task OnInitializedAsync()
+    {
+        try
+        {
+            //Get paramter value:Request.ID
+            Uri uri = navigationManager.ToAbsoluteUri(navigationManager.Uri);
+
+            if (QueryHelpers.ParseQuery(uri.Query).TryGetValue("type", out var _type))
+            {
+                type = _type;
+                if(_type == "my")
+                {
+                    await LoadMyRequests();
+
+                }
+             
+                else if (_type == "pending")
+                {
+                    pageName="Pending Requisitions";
+                    await LoadPendingRequests();
+                }
+                else if (_type == "po_creation")
+                {
+                    pageName="Requisitions Awaiting PO Creation";
+                    await LoadAwaitingPOCreationRequests();
+                }
+                else
+                {
+                    navigationManager.NavigateTo("/", forceLoad: true);
+                }
+
+            }
+        }
+        catch (Exception)
+        {
+            //  
+        }
+        isLoaded = true;
+        isWaiting = false;
+    }
+
+    private async Task LoadMyRequests()
+    {
+        // Get current user GUID
+        var userGuid = AppUser.EmployeeGuid;
+        // Query with filter in the database
+        Requests = await RequestService.GetRequestsForUserAsync(userGuid);
+
+     
+    }
+    private async Task LoadCorrectionRequests()
+    {
+        // Get current user GUID
+        var userGuid = AppUser.EmployeeGuid;
+        // Query with filter in the database
+        Requests = await RequestService.GetRequestsForUserAsync(userGuid);
+    }
+    private async Task LoadPendingRequests()
+    {
+        // Get current user GUID
+        var userGuid = AppUser.EmployeeGuid;
+        // Query with filter in the database
+        Requests = await RequestService.GetRequestsPendingUserApprovalAsync(userGuid);
+    }
+    
+    private async Task LoadAwaitingPOCreationRequests()
+    {
+        // Get current user GUID
+        var userGuid = AppUser.EmployeeGuid;
+        // Query with filter in the database
+        Requests = await RequestService.GetRequestsAwaitingPOCreationForBuyerAsync(userGuid);
+    }
+
+}

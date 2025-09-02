@@ -1,0 +1,254 @@
+/* Base styles */
+* {
+  box-sizing: border-box;
+}
+html {
+  padding: 0;
+  margin: 0;
+  font-size: 1rem;
+}
+body {
+    padding: 0;
+    margin: 0;
+    font-family: 'Roboto', sans-serif;
+    font-weight: 400;
+    font-size: 1rem;
+    line-height: 1.5rem;
+    color: #333333;
+}
+a {
+  color: var(--primary);
+}
+img {
+  max-width: 100%;
+}
+.p-10{
+    padding:10px !important;
+}
+
+/****Headings****/
+h1, h2, h3, h4, h5, h6, nav, .btn {
+    font-family: var(--ff-ss);
+}
+h1 {
+    font-size: 3rem;
+    font-weight: 300;
+    line-height: 3.375rem;
+}
+h2 {
+    font-size: 2.25rem;
+    font-weight: 300;
+    line-height: 2.625rem;
+}
+h3 {
+    font-size: 1.75rem;
+    font-weight: 400;
+    line-height: 2.25rem;
+}
+h4 {
+    font-size: 1.5rem;
+    font-weight: 400;
+    line-height: 2rem;
+}
+h5 {
+    font-size: 1.25rem;
+    font-weight: 700;
+    line-height: 1.75rem;
+}
+h6 {
+    font-size: 1.125rem;
+    font-weight: 700;
+    line-height: 1.5rem;
+}
+/****Headings****/
+.text-primary {
+    color: var(--primary) !important;
+}
+.text-secondary {
+    color: #858585;
+}
+.text-success {
+    color: #00B250;
+}
+.text-danger {
+    color: #EC1C24 !important;
+}
+.text-warning {
+    color: #FFC712;
+}
+.text-info {
+    color: #00ADEF;
+}
+.text-light {
+    color: #00ADEF;
+}
+.text-dark {
+    color: #333333;
+}
+.text-muted {
+    color: #858585;
+}
+.text-red {
+    color: #EC1C24;
+}
+/***Text colors****/
+/***End Text colors****/
+.alert-secondary {
+    color: #333333;
+    background-color: #f5f5f5;
+    border-color: #CCCCCC;
+    border-radius: 0px;
+    overflow-x: auto;
+}
+/* end Basic styling */
+.breadcrumbs {
+    display: flex;
+    padding: 0px 15px;
+    color: #444;
+    font-family: var(--ff-ss);
+}
+.breadcrumbs p {
+    margin: 10px 0px;
+    font-family: var(--ff-ss);
+}
+    
+    /*.breadcrumbs a:link, .breadcrumbs a:visited, .breadcrumbs a:focus {
+  margin: 0 4px;
+}*/
+.bg-btm {
+    border-bottom: .2rem solid var(--primary);
+}
+
+/* Pre-production alert on the page for easily identifying dev system */
+.AppStatus {
+    font-size: 14px;
+    color: lime;
+    background: #000;
+    position: absolute;
+    left: 16px;
+    z-index: 9999;
+    background: #000;
+    padding: 6px 8px;
+    border: 2px dashed lime;
+    top: 88px;
+}
+/* end app base styles */
+.lead {
+    margin-bottom: 1.25rem;
+    font-size: 1.375rem;
+    font-weight: 400;
+    font-family: var(--ff-ss);
+    line-height: 1.4rem;
+}
+.lead-light {
+    font-size: 1.125rem;
+    line-height: 1.45;
+    font-weight: 500;
+}
+.lead-devider {
+    height: 4px;
+    width: 100%;
+    background-color: var(--primary);
+}
+.subheading-border {
+    border-bottom: 4px var(--primary) solid;
+    display: inline;
+}
+.devider {
+    height: 1px;
+    width: 100%;
+    margin: 20px 0px;
+    background-color: rgba(0,0,0,.1);
+}
+.scroll_y {
+    overflow: auto;
+    /*white-space: nowrap;*/
+}
+
+.btn-expand {
+    position: absolute;
+    top: 12px;
+    right: 20px;
+    color: #262CA7;
+    cursor: pointer;
+}
+
+.errorpagesection {
+    padding: 120px 20px 0px 20px;
+    /*font-family:'univia-pro', sans-serif;*/
+    font-weight:500;
+}
+.errorpagesection button{
+    min-width:270px;
+}
+blockquote {
+    font-family: var(--ff-ss);
+    font-weight: 400;
+    font-size: 28px;
+}
+
+.menudevider {
+    height: 35px;
+    width: 1px;
+    border-left: 1px solid #ccc;
+    margin-top: 10px;
+    margin-right: 10px;
+}
+@media screen and (max-width: 767px) {
+    h1 {
+        font-size: 1.75rem;
+        font-weight: 300;
+        line-height: 2.3125rem;
+    }
+
+    h2 {
+        font-size: 1.5625rem;
+        font-weight: 300;
+        line-height: 2.125rem;
+    }
+
+    h3 {
+        font-size: 1.375rem;
+        font-weight: 500;
+        line-height: 1.875rem;
+    }
+
+    h4 {
+        font-size: 1.5rem;
+        font-weight: 400;
+        line-height: 2rem;
+    }
+
+    h5 {
+        font-size: 1.25rem;
+        font-weight: 700;
+        line-height: 1.75rem;
+    }
+
+    h6 {
+        font-size: 1rem;
+        font-weight: 700;
+        line-height: 1.5rem;
+    }
+    .appNotes {
+        text-align: center;
+    }
+    .btn-expand{
+        position:initial;
+    }
+    .appNotes .pb-15 {
+        padding-bottom: 15px;
+    }
+
+    .more-menu-info .dropdown-menu {
+        left: -65px !important;
+        top: -5px !important;
+    }
+    .errorpagesection img{
+        width:70%;
+    }
+    .lead {
+        line-height: 1.7rem;
+    }
+}
+

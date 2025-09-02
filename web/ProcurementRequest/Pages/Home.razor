@@ -1,0 +1,129 @@
+@page "/"
+@if(isLoaded)
+{
+        <div class="container">
+        @if (AppUser != null)
+        {
+            <div style="margin-top: 50px;margin-bottom:50px ;">
+               
+              
+
+                    <div class="row mt-4">
+                        @if (AppUser.MyTaskCount > 0)
+                        {
+                            <div class="col-lg-4">
+                                <div class="card card-bar-green-dark card-equ-height approval-card">
+                                    <div class="card-body text-center">
+                                        <div class="card-icon">
+                                            <a href="/myrequests?type=pending" class="cardnotification">
+                                                <span class="approval-icon-container">
+                                                    <img src="/img/approve-icon.svg" class="approval-icon pulse-animation" />
+                                                    @if (AppUser.MyTaskCount > 0)
+                                                    {
+                                                        <span class="badge">@AppUser.MyTaskCount</span>
+                                                    }
+                                                </span>
+                                            </a>
+                                        </div>
+                                        <h5 class="card-title">Requisitions to Approve</h5>
+                                        <p class="card-text">@(AppUser.MyTaskCount > 0 ? $"You have {AppUser.MyTaskCount} pending approval{(AppUser.MyTaskCount > 1 ? "s" : "")}" : "No pending approvals")</p>
+                                    </div>
+                                </div>
+                            </div>
+                        }
+
+                            @if (AppUser.AwaitingPOCreationCount > 0)
+                            {
+                                <div class="col-lg-4">
+                                    <div class="card card-bar-orange-dark card-equ-height approval-card">
+                                        <div class="card-body text-center">
+                                            <div class="card-icon">
+                                                <a href="/myrequests?type=po_creation" class="cardnotification">
+                                                    <span class="approval-icon-container">
+                                                        <img src="/img/po-create-icon.svg" class="approval-icon pulse-animation" />
+                                                        <span class="badge">@AppUser.AwaitingPOCreationCount</span>
+                                                    </span>
+                                                </a>
+                                            </div>
+                                            <h5 class="card-title"> Awaiting PO Creation</h5>
+                                            <p class="card-text">You have @AppUser.AwaitingPOCreationCount requisition@(AppUser.AwaitingPOCreationCount > 1 ? "s" : "") awaiting PO creation</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            }
+
+                        <hr />
+                    </div>
+
+                    <div class="row mt-4">
+                       
+                       
+                            <div class="col-lg-4" runat="server" id="divCreateNewCase">
+                                <a class="card card-bar-blue-dark card-equ-height dashboard-card new-req-card" href="/request">
+                                    <div class="card-body text-center">
+                                        <div class="card-icon">
+                                            <span class="material-icons icon-animation">post_add</span>
+                                        </div>
+                                        <h5 class="card-title">New Requisition</h5>
+                                        <p class="card-text">Create a new procurement request</p>
+                                    </div>
+                                </a>
+                            </div>
+                       
+                        <div class="col-lg-4">
+                            <a class="card card-bar-green-dark card-equ-height dashboard-card my-req-card" href="/myrequests?type=my">
+                                <div class="card-body text-center">
+                                    <div class="card-icon">
+                                        <span class="material-icons icon-animation">format_list_bulleted</span>
+                                    </div>
+                                    <h5 class="card-title">My Requisitions</h5>
+                                    <p class="card-text">View and manage your requisitions</p>
+                                </div>
+                            </a>
+                        </div>
+
+                       
+
+                    @if (AppUser.IsBuyer || AppUser.IsPlantApprover || AppUser.IsSuperUser || AppUser.IsAdminUser)
+                        {
+                            <div class="col-lg-4">
+                            <a class="card card-bar-purple card-equ-height dashboard-card" href="/requestlist">
+                                    <div class="card-body text-center">
+                                        <div class="card-icon">
+                                            <span class="material-icons icon-animation">filter_list</span>
+                                        </div>
+                                    <h5 class="card-title">Requisitions List</h5>
+                                    <p class="card-text">View all requisitions for your plants</p>
+                                    </div>
+                                </a>
+                            </div>
+                        }
+
+                    @if (!string.IsNullOrEmpty(AppSettings.HelpLink))
+                    {
+                        <div class="col-lg-4">
+                            <a class="card card-bar-orange card-equ-height dashboard-card" href="@AppSettings.HelpLink" target="_blank">
+                                <div class="card-body text-center">
+                                    <div class="card-icon">
+                                        <span class="material-icons icon-animation">help_outline</span>
+                                    </div>
+                                    <h5 class="card-title">Help & Support</h5>
+                                    <p class="card-text">Get help and support</p>
+                                </div>
+                            </a>
+                        </div>
+                        
+                    }
+                  
+                        
+                    </div>
+              
+
+            </div>
+        }
+        </div>
+}
+else
+{
+    <div class="spinner-border" role="status"></div>
+}

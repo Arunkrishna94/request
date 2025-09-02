@@ -1,0 +1,182 @@
+/* CSS Document */
+
+/* --- Syncfusion SfTab Modern Enhancements --- */
+.e-tab .e-tab-header .e-active {
+    background: #e0e0e0 !important; /* Gray */
+    color: #000 !important;
+    border-radius: 10px 10px 0 0;
+    font-weight: bold;
+    box-shadow: 0 4px 8px rgba(25,118,210,0.08);
+    transition: background 0.3s;
+}
+
+.e-tab .e-tab-header .e-tab-item:not(.e-active):hover {
+    background: #f0f4f8 !important;
+    color: #1976d2 !important;
+    border-radius: 10px 10px 0 0;
+    cursor: pointer;
+}
+
+.e-tab .e-tab-header .e-tab-text {
+    font-size: 1.1rem;
+    letter-spacing: 0.5px;
+    padding: 0.75rem 1.5rem;
+    color: #000 !important;
+    text-align: left;
+    justify-content: flex-start;
+    display: flex;
+    align-items: center;
+}
+
+/* More specific selector to target only SfTab content and not grid components */
+.e-tab:not(.e-grid) > .e-content,
+.e-tab-container > .e-content {
+    border-radius: 0 0 10px 10px;
+    box-shadow: 0 6px 24px rgba(25,118,210,0.08);
+    background: #fff;
+    padding: 0.5rem 2rem 2rem 2rem;
+}
+
+.e-tab .e-tab-header {
+    border-bottom: 2px solid #e3e3e3;
+    margin-bottom: 0.5rem;
+}
+/* --- End SfTab Modern Enhancements --- */
+
+/* Force tab header container and items to left-align */
+
+/* For vertical tabs, force left alignment of header text */
+.e-tab.vertical .e-tab-header {
+    align-items: flex-start !important;
+}
+
+/* --- Mobile Responsive Styles for SfTab (iPhone) --- */
+@media screen and (max-width: 767px) {
+    /* Change vertical tabs to horizontal on mobile */
+    .e-tab.vertical {
+        display: flex;
+        flex-direction: column !important;
+        width: 100% !important;
+    }
+    
+    /* Adjust header for mobile */
+    .e-tab.vertical .e-tab-header {
+        width: 100% !important;
+        height: auto !important;
+        display: flex;
+        flex-direction: row !important;
+        overflow-x: auto;
+        white-space: nowrap;
+        -webkit-overflow-scrolling: touch; /* Smooth scrolling on iOS */
+    }
+    
+    /* Make tab items smaller and more touch-friendly */
+    .e-tab .e-tab-header .e-tab-item {
+        padding: 0.5rem !important;
+        min-height: 40px;
+    }
+    
+    /* Adjust text size and padding for mobile */
+    .e-tab .e-tab-header .e-tab-text {
+        font-size: 0.9rem;
+        padding: 0.5rem;
+        white-space: nowrap;
+    }
+    
+    /* Adjust content padding for mobile */
+    .e-tab:not(.e-grid) > .e-content,
+    .e-tab-container > .e-content {
+        padding: 0.5rem 1rem 1rem 1rem;
+        width: 100% !important;
+    }
+    
+    /* Make icons smaller on mobile */
+    .e-tab .e-tab-header .material-icons,
+    .e-tab .e-tab-header .header-icon {
+        font-size: 18px !important;
+        margin-right: 5px !important;
+    }
+    
+    /* Ensure content takes full width */
+    .e-content.e-content-animation {
+        width: 100% !important;
+    }
+    
+    /* Adjust tab header title for better readability */
+    .header-title {
+        font-size: 0.9rem;
+        white-space: nowrap;
+        max-width: 100px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+}
+
+    .e-tab.vertical .e-tab-header .e-tab-item {
+        justify-content: flex-start !important;
+        align-items: flex-start !important;
+        text-align: left !important;
+        width: 100% !important;
+        display: flex !important;
+    }
+
+    .e-tab.vertical .e-tab-header .e-tab-text {
+        text-align: left !important;
+        justify-content: flex-start !important;
+        align-items: flex-start !important;
+        width: 100% !important;
+        display: block !important;
+        margin-left: 0 !important;
+        margin-right: auto !important;
+    }
+
+    .e-tab.vertical .e-tab-header,
+    .e-tab.vertical .e-tab-header .e-toolbar-items {
+        justify-content: flex-start !important;
+    }
+
+.e-tab.vertical .e-tab-header {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+}
+
+    .e-tab.vertical .e-tab-header .e-tab-item {
+        justify-content: flex-start !important;
+        align-items: flex-start !important;
+        width: 100%;
+    }
+
+    .e-tab.vertical .e-tab-header .e-tab-text {
+        text-align: left !important;
+        justify-content: flex-start !important;
+        align-items: flex-start !important;
+        width: 100%;
+        display: flex !important;
+    }
+
+.e-tab .e-tab-header {
+    justify-content: flex-start !important;
+    text-align: left !important;
+}
+
+    .e-tab .e-tab-header .e-tab-item {
+    min-width: 180px;
+    max-width: 320px;
+
+        justify-content: flex-start !important;
+        text-align: left !important;
+        display: flex !important;
+    }
+
+    .e-tab .e-tab-header .e-tab-text {
+        text-align: left !important;
+        justify-content: flex-start !important;
+        width: 100%;
+    }
+
+/* --- CASCADE: Increase tab header container width --- */
+.e-tab .e-tab-header {
+    min-width: 200px;
+}
+/* --- END CASCADE --- */
+
